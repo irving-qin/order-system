@@ -1,0 +1,186 @@
+/* 注册/登录页面样式 */
+.register-page {
+  min-height: 100vh;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Tab 切换 */
+.login-tabs {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  border-bottom: 1rpx solid #eee;
+}
+
+.login-tab {
+  flex: 1;
+  text-align: center;
+  padding: 28rpx 0;
+  font-size: 30rpx;
+  color: #666;
+  position: relative;
+}
+
+.login-tab--active {
+  color: #E64340;
+  font-weight: bold;
+}
+
+.login-tab--active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80rpx;
+  height: 4rpx;
+  background-color: #E64340;
+  border-radius: 2rpx;
+}
+
+/* 登录内容区 */
+.login-content {
+  width: 100%;
+  padding: 60rpx 48rpx;
+}
+
+/* 微信登录区域 */
+.wechat-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 80rpx;
+}
+
+.wechat-icon {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 50%;
+  background-color: #07C160;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 40rpx;
+}
+
+.wechat-icon__text {
+  color: #fff;
+  font-size: 34rpx;
+  font-weight: bold;
+}
+
+.wechat-desc {
+  font-size: 28rpx;
+  color: #999;
+  margin-bottom: 60rpx;
+}
+
+.wechat-login-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  font-size: 32rpx;
+  color: #fff;
+  background-color: #07C160;
+  border-radius: 44rpx;
+  border: none;
+}
+
+.wechat-login-btn::after {
+  border: none;
+}
+
+/* 手机号登录区域 */
+.phone-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group {
+  margin-bottom: 40rpx;
+}
+
+.input-label {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.input-field {
+  width: 100%;
+  height: 88rpx;
+  padding: 0 24rpx;
+  font-size: 30rpx;
+  color: #333;
+  background-color: #f5f5f5;
+  border-radius: 12rpx;
+  box-sizing: border-box;
+}
+
+.code-input-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.input-field--code {
+  flex: 1;
+  margin-right: 20rpx;
+}
+
+.send-code-btn {
+  flex-shrink: 0;
+  padding: 0 28rpx;
+  height: 88rpx;
+  line-height: 88rpx;
+  font-size: 26rpx;
+  color: #E64340;
+  background-color: rgba(230, 67, 64, 0.08);
+  border-radius: 12rpx;
+  border: 1rpx solid #E64340;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.send-code-btn--disabled {
+  color: #999;
+  background-color: #f5f5f5;
+  border-color: #e0e0e0;
+}
+
+.phone-login-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  font-size: 32rpx;
+  color: #fff;
+  background-color: #07C160;
+  border-radius: 44rpx;
+  border: none;
+  margin-top: 20rpx;
+}
+
+.phone-login-btn::after {
+  border: none;
+}
+
+/* 底部协议 */
+.agreement-text {
+  position: fixed;
+  bottom: calc(60rpx + env(safe-area-inset-bottom));
+  left: 0;
+  right: 0;
+  font-size: 24rpx;
+  color: #999;
+  text-align: center;
+}
+
+.agreement-link {
+  color: #E64340;
+}

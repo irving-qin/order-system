@@ -1,0 +1,134 @@
+.order-card {
+  background-color: #ffffff;
+  border-radius: 20rpx;
+  margin: 20rpx 24rpx;
+  padding: 28rpx 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+/* 顶部：店铺名 + 状态标签 */
+.order-card__header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.order-card__store {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.order-card__store-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.order-card__arrow {
+  font-size: 26rpx;
+  color: #cccccc;
+  margin-left: 8rpx;
+  flex-shrink: 0;
+}
+
+.order-card__status-tag {
+  flex-shrink: 0;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+  margin-left: 16rpx;
+}
+
+.order-card__status-text {
+  font-size: 24rpx;
+  font-weight: 500;
+}
+
+/* 摘要行 */
+.order-card__summary-row {
+  padding: 16rpx 0;
+}
+
+.order-card__items-text {
+  font-size: 26rpx;
+  color: #666;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: block;
+}
+
+/* 底部：总金额 + 时间 + 操作按钮 */
+.order-card__footer {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.order-card__info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.order-card__total {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.order-card__amount {
+  font-size: 30rpx;
+  color: #333333;
+  font-weight: bold;
+}
+
+.order-card__time {
+  font-size: 24rpx;
+  color: #bbbbbb;
+  margin-top: 6rpx;
+}
+
+/* 操作按钮 */
+.order-card__actions {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-left: 16rpx;
+}
+
+.order-card__action-btn {
+  padding: 12rpx 28rpx;
+  border-radius: 32rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  margin-left: 12rpx;
+}
+
+.order-card__pay-btn {
+  background-color: #07C160;
+  color: #fff;
+}
+
+.order-card__reorder-btn {
+  border: 2rpx solid #ff4d4f;
+  background-color: #ffffff;
+  color: #ff4d4f;
+}
+
+.order-card__delete-btn {
+  border: 2rpx solid #ccc;
+  background-color: #ffffff;
+  color: #999;
+}

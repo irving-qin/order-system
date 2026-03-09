@@ -1,0 +1,36 @@
+<!-- 员工登录页面 -->
+<view class="login-page">
+  <view class="login-card">
+    <!-- 标题 -->
+    <view class="login-header">
+      <text class="login-title">员工登录</text>
+      <text class="login-subtitle">请使用工号和密码登录</text>
+    </view>
+
+    <!-- 工号 -->
+    <view class="form-group">
+      <text class="form-label">工号</text>
+      <input
+        class="form-input"
+        placeholder="请输入工号"
+        value="{{staffNo}}"
+        bindinput="onStaffNoInput"
+      />
+    </view>
+
+    <!-- 密码 -->
+    <view class="form-group">
+      <text class="form-label">密码</text>
+      <input
+        class="form-input"
+        placeholder="请输入密码"
+        password="{{true}}"
+        value="{{password}}"
+        bindinput="onPasswordInput"
+      />
+    </view>
+
+    <!-- 登录按钮 -->
+    <button class="login-btn" bindtap="onLogin">登录</button>
+  </view>
+</view>

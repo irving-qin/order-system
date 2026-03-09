@@ -1,0 +1,226 @@
+<!-- 菜品列表 -->
+<scroll-view class="dish-scroll" scroll-y enhanced show-scrollbar="{{false}}" wx:if="{{!showForm}}">
+  <view wx:if="{{dishes.length > 0}}" class="dish-list">
+    <view class="dish-card card" wx:for="{{dishes}}" wx:key="id">
+      <view class="dish-card-main">
+        <!-- 缩略图 -->
+        <image
+          class="dish-thumb"
+          src="{{item.thumbnail || item.images[0] || '/images/dishes/default.png'}}"
+          mode="aspectFill"
+        />
+        <!-- 信息区 -->
+        <view class="dish-info">
+          <view class="dish-name-row">
+            <text class="dish-name">{{item.name}}</text>
+            <text class="dish-category-tag">{{item.categoryName}}</text>
+          </view>
+          <text class="dish-price-range">{{item.priceRange}}</text>
+          <view class="dish-availability">
+            <text class="availability-text">上架门店：{{item.availableCount}}/{{item.totalStores}}</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="dish-actions">
+        <view class="btn-dish-edit" data-id="{{item.id}}" bindtap="onEdit">编辑</view>
+        <view
+          wx:for="{{stores}}"
+          wx:for-item="store"
+          wx:key="id"
+          class="btn-dish-toggle {{item.storeMenus[store.id] && item.storeMenus[store.id].available ? 'toggle-on' : 'toggle-off'}}"
+          data-id="{{item.id}}"
+          data-storeid="{{store.id}}"
+          bindtap="onToggleAvailable"
+        >{{store.name.length > 6 ? store.name.substring(0, 6) + '...' : store.name}}: {{item.storeMenus[store.id] && item.storeMenus[store.id].available ? '上架' : '下架'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{dishes.length === 0}}" class="empty-state">
+    <text class="empty-text">暂无菜品</text>
+  </view>
+
+  <view class="list-bottom-safe"></view>
+</scroll-view>
+
+<!-- 浮动添加按钮 -->
+<view class="fab-add" wx:if="{{!showForm}}" bindtap="onAdd">
+  <text class="fab-icon">+</text>
+</view>
+
+<!-- 编辑表单（全页） -->
+<view class="form-page" wx:if="{{showForm}}">
+  <scroll-view class="form-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+    <view class="form-section">
+      <text class="form-title">{{editingDish ? '编辑菜品' : '新增菜品'}}</text>
+    </view>
+
+    <!-- 分类选择 -->
+    <view class="form-section">
+      <text class="form-label">菜品分类</text>
+      <picker mode="selector" range="{{categories}}" range-key="name" value="{{categoryPickerIndex}}" bindchange="onCategoryPick">
+        <view class="form-picker">
+          <text>{{categories[categoryPickerIndex].name || '请选择分类'}}</text>
+          <text class="form-arrow">&#x25BC;</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 名称 -->
+    <view class="form-section">
+      <text class="form-label">菜品名称</text>
+      <input
+        class="form-input"
+        value="{{form.name}}"
+        data-field="name"
+        bindinput="onFormInput"
+        placeholder="请输入菜品名称"
+      />
+    </view>
+
+    <!-- 描述 -->
+    <view class="form-section">
+      <text class="form-label">菜品描述</text>
+      <textarea
+        class="form-textarea"
+        value="{{form.description}}"
+        data-field="description"
+        bindinput="onFormInput"
+        placeholder="请输入菜品描述"
+        maxlength="500"
+      />
+    </view>
+
+    <!-- 能量值 -->
+    <view class="form-section">
+      <text class="form-label">能量值（kcal）</text>
+      <input
+        class="form-input"
+        type="digit"
+        value="{{form.energy}}"
+        data-field="energy"
+        bindinput="onFormInput"
+        placeholder="请输入能量值，如 580"
+      />
+    </view>
+
+    <!-- 备注 -->
+    <view class="form-section">
+      <text class="form-label">菜品备注</text>
+      <textarea
+        class="form-textarea-sm"
+        value="{{form.remark}}"
+        data-field="remark"
+        bindinput="onFormInput"
+        placeholder="如：辣度可选、限量供应等"
+        maxlength="200"
+      />
+    </view>
+
+    <!-- 食材 -->
+    <view class="form-section">
+      <text class="form-label">食材（用顿号分隔）</text>
+      <textarea
+        class="form-textarea-sm"
+        value="{{form.ingredients}}"
+        data-field="ingredients"
+        bindinput="onFormInput"
+        placeholder="如：鸡肉、花椒、辣椒"
+      />
+    </view>
+
+    <!-- 过敏原 -->
+    <view class="form-section">
+      <text class="form-label">过敏原</text>
+      <view class="allergen-grid">
+        <view
+          class="allergen-item {{allergenChecked[index] ? 'allergen-checked' : ''}}"
+          wx:for="{{allergenOptions}}"
+          wx:key="*this"
+          data-index="{{index}}"
+          bindtap="onAllergenChange"
+        >
+          <view class="allergen-checkbox {{allergenChecked[index] ? 'checked' : ''}}">
+            <text wx:if="{{allergenChecked[index]}}">&#x2713;</text>
+          </view>
+          <text class="allergen-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 图片上传 -->
+    <view class="form-section">
+      <text class="form-label">菜品图片（最多5张）</text>
+      <view class="image-grid">
+        <view class="image-item" wx:for="{{form.images}}" wx:key="*this">
+          <image class="image-preview" src="{{item}}" mode="aspectFill" />
+          <view class="image-delete" data-index="{{index}}" bindtap="onDeleteImage">
+            <text>&#x00D7;</text>
+          </view>
+        </view>
+        <view class="image-add" wx:if="{{form.images.length < 5}}" bindtap="onChooseImage">
+          <text class="image-add-icon">+</text>
+          <text class="image-add-text">上传</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 门店价格表 -->
+    <view class="form-section">
+      <text class="form-label">门店价格设置</text>
+      <view class="store-price-table">
+        <view class="store-price-header">
+          <text class="spt-col-name">门店</text>
+          <text class="spt-col-price">价格</text>
+          <text class="spt-col-stock">供应量</text>
+          <text class="spt-col-status">上架</text>
+        </view>
+        <view class="store-price-row" wx:for="{{stores}}" wx:key="id">
+          <text class="spt-col-name">{{item.name}}</text>
+          <view class="spt-col-price">
+            <input
+              class="spt-price-input"
+              type="digit"
+              value="{{form.storeMenus[item.id].price}}"
+              data-storeid="{{item.id}}"
+              data-field="price"
+              bindinput="onStoreMenuChange"
+              placeholder="0"
+            />
+          </view>
+          <view class="spt-col-stock">
+            <input
+              class="spt-stock-input"
+              type="number"
+              value="{{form.storeMenus[item.id].stock}}"
+              data-storeid="{{item.id}}"
+              data-field="stock"
+              bindinput="onStoreMenuChange"
+              placeholder="不限"
+            />
+          </view>
+          <view class="spt-col-status">
+            <switch
+              checked="{{form.storeMenus[item.id].available}}"
+              color="#27AE60"
+              data-storeid="{{item.id}}"
+              data-field="available"
+              bindchange="onStoreMenuChange"
+            />
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 保存/取消 -->
+    <view class="form-actions">
+      <view class="btn-form-cancel" bindtap="onFormCancel">取消</view>
+      <view class="btn-form-submit" bindtap="onFormSubmit">保存</view>
+    </view>
+
+    <view class="list-bottom-safe"></view>
+  </scroll-view>
+</view>

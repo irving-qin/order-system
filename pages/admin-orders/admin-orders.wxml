@@ -1,0 +1,144 @@
+<!-- 状态标签栏 -->
+<view class="tab-bar">
+  <scroll-view class="tab-scroll" scroll-x enable-flex>
+    <view
+      class="tab-item {{statusTab === item.key ? 'tab-item--active' : ''}}"
+      wx:for="{{statusTabs}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onTabChange"
+    >
+      <text class="tab-label">{{item.label}}</text>
+      <view class="tab-underline" wx:if="{{statusTab === item.key}}"></view>
+    </view>
+  </scroll-view>
+</view>
+
+<!-- 订单列表 -->
+<scroll-view class="order-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+  <view wx:if="{{filteredOrders.length > 0}}" class="order-list">
+    <view class="order-card card" wx:for="{{filteredOrders}}" wx:key="id">
+      <!-- 订单头部 -->
+      <view class="order-header">
+        <view class="order-no-row">
+          <text class="order-no">{{item.orderNo}}</text>
+          <text class="order-type-tag type-{{item.type}}">{{item.typeText}}</text>
+        </view>
+        <text class="deleted-tag" wx:if="{{item.deleted}}">已删除</text>
+        <text class="order-status status-{{item.status}}">{{item.statusText}}</text>
+      </view>
+
+      <!-- 门店和时间 -->
+      <view class="order-meta">
+        <text class="order-store">{{item.storeName}}</text>
+        <text class="order-time">{{item.displayTime}}</text>
+      </view>
+
+      <!-- 菜品摘要 -->
+      <view class="order-items-summary">
+        <text class="items-text">{{item.itemsSummary}}</text>
+      </view>
+
+      <!-- 金额 -->
+      <view class="order-amount-row">
+        <text class="order-amount-label">订单金额：</text>
+        <text class="order-amount-value">¥{{item.totalAmount}}</text>
+      </view>
+
+      <!-- 退款信息 -->
+      <view wx:if="{{item.refund}}" class="order-refund-info">
+        <text class="refund-tag">已退款</text>
+        <text class="refund-amount">¥{{item.refund.amount}}</text>
+        <text class="refund-reason">{{item.refund.reason}}</text>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="order-actions">
+        <view
+          wx:if="{{item.nextActionText}}"
+          class="btn-action btn-primary-small"
+          data-id="{{item.id}}"
+          data-status="{{item.nextActionStatus}}"
+          bindtap="onNextAction"
+        >{{item.nextActionText}}</view>
+        <view
+          wx:if="{{item.status !== 'pending' && !item.refund}}"
+          class="btn-action btn-refund"
+          data-id="{{item.id}}"
+          bindtap="onRefund"
+        >退款</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{filteredOrders.length === 0}}" class="empty-state">
+    <text class="empty-text">暂无订单</text>
+  </view>
+
+  <view class="list-bottom-safe"></view>
+</scroll-view>
+
+<!-- 退款面板 -->
+<view class="mask" wx:if="{{showRefundPanel}}" bindtap="onRefundCancel">
+  <view class="refund-panel" catchtap="">
+    <view class="refund-header">
+      <text class="refund-title">退款处理</text>
+      <text class="refund-order-no">订单号：{{refundOrder.orderNo}}</text>
+    </view>
+
+    <!-- 选择退款菜品 -->
+    <view class="refund-section">
+      <text class="refund-section-title">选择退款菜品</text>
+      <view class="refund-item-list">
+        <view
+          class="refund-item"
+          wx:for="{{refundOrder.items}}"
+          wx:key="dishId"
+          data-index="{{index}}"
+          bindtap="onRefundItemToggle"
+        >
+          <view class="refund-check {{refundItems.indexOf(index) > -1 ? 'checked' : ''}}">
+            <text wx:if="{{refundItems.indexOf(index) > -1}}">&#x2713;</text>
+          </view>
+          <text class="refund-item-name">{{item.name}}</text>
+          <text class="refund-item-qty">x{{item.quantity}}</text>
+          <text class="refund-item-price">¥{{item.price}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 退款金额 -->
+    <view class="refund-section">
+      <text class="refund-section-title">退款金额</text>
+      <view class="refund-input-row">
+        <text class="refund-input-prefix">¥</text>
+        <input
+          class="refund-input"
+          type="digit"
+          value="{{refundAmount}}"
+          bindinput="onRefundAmountInput"
+          placeholder="输入退款金额"
+        />
+      </view>
+    </view>
+
+    <!-- 退款原因 -->
+    <view class="refund-section">
+      <text class="refund-section-title">退款原因</text>
+      <textarea
+        class="refund-textarea"
+        value="{{refundReason}}"
+        bindinput="onRefundReasonInput"
+        placeholder="请填写退款原因"
+        maxlength="200"
+      />
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="refund-actions">
+      <view class="btn-refund-cancel" bindtap="onRefundCancel">取消</view>
+      <view class="btn-refund-submit" bindtap="onSubmitRefund">确认退款</view>
+    </view>
+  </view>
+</view>

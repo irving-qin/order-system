@@ -1,0 +1,476 @@
+/* Order Confirm Page Styles */
+.confirm-page {
+  min-height: 100vh;
+  background: #f5f5f5;
+  padding-bottom: 20rpx;
+}
+
+/* Card overrides */
+.confirm-page .card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin: 16rpx 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+/* Order Type Badge */
+.order-type-section {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+}
+
+.order-type-badge {
+  display: flex;
+  align-items: center;
+  padding: 10rpx 28rpx;
+  border-radius: 8rpx;
+  margin-right: 24rpx;
+}
+
+.badge-dine {
+  background: rgba(230, 67, 64, 0.1);
+  color: #E64340;
+}
+
+.badge-takeout {
+  background: rgba(255, 140, 0, 0.1);
+  color: #FF8C00;
+}
+
+.type-icon {
+  font-size: 32rpx;
+  margin-right: 8rpx;
+}
+
+.type-text {
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.table-info {
+  display: flex;
+  align-items: center;
+}
+
+.table-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.table-value {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+/* Address Section */
+.address-section {
+  display: flex;
+  align-items: center;
+}
+
+.address-content {
+  flex: 1;
+}
+
+.address-top {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.address-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 24rpx;
+}
+
+.address-phone {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.address-detail {
+  font-size: 26rpx;
+  color: #999;
+  line-height: 1.5;
+}
+
+.address-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+}
+
+.address-empty-text {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.address-arrow {
+  font-size: 32rpx;
+  color: #ccc;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+/* Section Divider */
+.section-divider {
+  height: 4rpx;
+}
+
+/* Items Section */
+.items-section {
+  padding-bottom: 12rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.section-count {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* Confirm Item */
+.confirm-item {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f8f8f8;
+}
+
+.confirm-item:last-child {
+  border-bottom: none;
+}
+
+.item-thumb {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 12rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.item-detail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.item-name-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.item-name {
+  font-size: 28rpx;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 360rpx;
+}
+
+.item-pack-tag {
+  font-size: 20rpx;
+  color: #E64340;
+  background: rgba(230, 67, 64, 0.1);
+  padding: 2rpx 12rpx;
+  border-radius: 6rpx;
+  margin-left: 12rpx;
+  flex-shrink: 0;
+}
+
+.item-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item-qty {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.item-price {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+/* Note Section */
+.note-section {
+  padding-bottom: 16rpx;
+}
+
+.note-label {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.note-input {
+  width: 100%;
+  min-height: 80rpx;
+  font-size: 26rpx;
+  color: #333;
+  background: #f8f8f8;
+  border-radius: 8rpx;
+  padding: 16rpx 20rpx;
+  box-sizing: border-box;
+}
+
+/* Price Section */
+.price-section {
+  padding-bottom: 16rpx;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12rpx 0;
+}
+
+.price-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.price-value {
+  font-size: 28rpx;
+  color: #333;
+  text-align: right;
+}
+
+/* Points Row */
+.points-row {
+  flex-wrap: wrap;
+}
+
+.points-left {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+.points-hint {
+  font-size: 22rpx;
+  color: #999;
+  margin-left: 8rpx;
+}
+
+.points-right {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.points-discount {
+  font-size: 28rpx;
+  color: #E64340;
+  font-weight: bold;
+  margin-right: 12rpx;
+}
+
+.points-switch {
+  width: 52rpx;
+  height: 28rpx;
+  border-radius: 14rpx;
+  background: #ddd;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.points-switch-on {
+  background: #E64340;
+}
+
+.points-switch-dot {
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: #fff;
+  position: absolute;
+  top: 2rpx;
+  left: 2rpx;
+  transition: transform 0.2s;
+  box-shadow: 0 1rpx 4rpx rgba(0, 0, 0, 0.2);
+}
+
+.points-switch-on .points-switch-dot {
+  transform: translateX(24rpx);
+}
+
+/* Divider inside price section */
+.price-section .divider {
+  height: 1rpx;
+  background: #eee;
+  margin: 12rpx 0;
+}
+
+/* Total Row */
+.total-row {
+  padding-top: 16rpx;
+}
+
+.total-label {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.total-amount {
+  font-size: 40rpx;
+  color: #E64340;
+  font-weight: bold;
+}
+
+/* Note History */
+.note-history {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.note-history-label {
+  font-size: 24rpx;
+  color: #999;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.note-history-list {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.note-history-chip {
+  font-size: 24rpx;
+  color: #666;
+  background-color: #f5f5f5;
+  padding: 8rpx 20rpx;
+  border-radius: 24rpx;
+  margin-right: 12rpx;
+  margin-bottom: 12rpx;
+  max-width: 300rpx;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.note-history-chip--active {
+  color: #07C160;
+  background-color: rgba(7, 193, 96, 0.1);
+  border: 1rpx solid #07C160;
+}
+
+/* Payment Section */
+.payment-section {
+  padding: 24rpx;
+}
+
+.payment-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+}
+
+.payment-row:last-child {
+  border-bottom: none;
+}
+
+.payment-check {
+  width: 40rpx;
+  height: 40rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #fff;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.payment-check--active {
+  background-color: #07C160;
+  border-color: #07C160;
+}
+
+.payment-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.payment-name {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.payment-hint {
+  font-size: 24rpx;
+  color: #999;
+  margin-left: 8rpx;
+}
+
+.payment-amount {
+  font-size: 28rpx;
+  color: #E64340;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+/* Bottom Spacer */
+.bottom-spacer {
+  height: 140rpx;
+}
+
+/* Fixed Submit Bar */
+.submit-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110rpx;
+  background: #07C160;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.submit-bar--disabled {
+  background: #cccccc;
+}
+
+.submit-text {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #fff;
+  letter-spacing: 4rpx;
+}

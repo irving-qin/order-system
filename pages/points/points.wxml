@@ -1,0 +1,69 @@
+<!-- 积分中心页面 -->
+<view class="points-page">
+  <!-- 积分卡片 -->
+  <view class="points-card">
+    <text class="points-card__label">我的积分</text>
+    <text class="points-card__value">{{points}}</text>
+  </view>
+
+  <!-- 积分规则 -->
+  <view class="rules-section">
+    <view class="rules-header" bindtap="onToggleRules">
+      <text class="rules-title">积分规则</text>
+      <text class="rules-arrow">{{showRules ? '∨' : '>'}}</text>
+    </view>
+    <view class="rules-content" wx:if="{{showRules}}">
+      <view class="rule-item">
+        <text class="rule-dot">·</text>
+        <text class="rule-text">消费1元 = 1积分</text>
+      </view>
+      <view class="rule-item">
+        <text class="rule-dot">·</text>
+        <text class="rule-text">100积分可抵扣1元</text>
+      </view>
+      <view class="rule-item">
+        <text class="rule-dot">·</text>
+        <text class="rule-text">积分有效期12个月，过期自动清零</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 积分明细 -->
+  <view class="log-section">
+    <view class="log-header">
+      <text class="log-title">积分明细</text>
+    </view>
+
+    <view class="log-list" wx:if="{{pointsLog.length > 0}}">
+      <view class="log-item" wx:for="{{pointsLog}}" wx:key="id">
+        <!-- 左侧色条 + 图标 -->
+        <view class="log-item__left">
+          <view class="log-stripe log-stripe--{{item.iconType}}"></view>
+          <view class="log-icon log-icon--{{item.iconType}}">
+            <text wx:if="{{item.iconType === 'earn'}}">+</text>
+            <text wx:if="{{item.iconType === 'use'}}">-</text>
+            <text wx:if="{{item.iconType === 'expire'}}">!</text>
+          </view>
+        </view>
+
+        <!-- 中间描述 -->
+        <view class="log-item__center">
+          <text class="log-desc">{{item.description}}</text>
+          <text class="log-time">{{item.timeDisplay}}</text>
+        </view>
+
+        <!-- 右侧积分数 -->
+        <view class="log-item__right">
+          <text class="log-amount log-amount--{{item.iconType}}">{{item.amountDisplay}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{pointsLog.length === 0}}">
+      <text class="empty-icon">💰</text>
+      <text class="empty-text">暂无积分记录</text>
+      <text class="empty-hint">消费即可获得积分</text>
+    </view>
+  </view>
+</view>

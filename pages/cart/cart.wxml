@@ -1,0 +1,174 @@
+<!-- Cart + Checkout Page -->
+<view class="cart-page">
+
+  <!-- Empty State -->
+  <view class="empty-container" wx:if="{{cartItems.length === 0}}">
+    <image class="empty-icon" src="/images/empty-cart.png" mode="aspectFit"></image>
+    <text class="empty-text">购物车空空如也</text>
+    <text class="empty-sub">快去挑选美味菜品吧</text>
+    <view class="btn-go-menu" bindtap="onGoMenu">去点餐</view>
+  </view>
+
+  <!-- Cart Content -->
+  <view class="cart-content" wx:else>
+
+    <!-- Dine Type Selector -->
+    <view class="dine-type-section card">
+      <view class="dine-type-row">
+        <view class="dine-type-btn {{dineType === 'dine_in' ? 'dine-type-active' : ''}}" data-type="dine_in" bindtap="onDineTypeChange">
+          <text class="dine-type-icon">🍽</text>
+          <text>堂食</text>
+        </view>
+        <view class="dine-type-btn {{dineType === 'takeout' ? 'dine-type-active' : ''}}" data-type="takeout" bindtap="onDineTypeChange">
+          <text class="dine-type-icon">📦</text>
+          <text>外卖</text>
+        </view>
+      </view>
+      <!-- Table Number for dine-in -->
+      <view class="table-no-row" wx:if="{{dineType === 'dine_in'}}">
+        <text class="table-label">桌号</text>
+        <input class="table-input" placeholder="请输入桌号（如 A12）" value="{{tableNo}}" bindinput="onTableNoInput" />
+      </view>
+    </view>
+
+    <!-- Address for takeout -->
+    <view class="address-section card" wx:if="{{dineType === 'takeout'}}" bindtap="onSelectAddress">
+      <view class="address-content" wx:if="{{address}}">
+        <view class="address-top">
+          <text class="address-name">{{address.name}}</text>
+          <text class="address-phone">{{address.phone}}</text>
+        </view>
+        <text class="address-detail">{{address.address}}</text>
+      </view>
+      <view class="address-empty" wx:else>
+        <text class="address-empty-text">请选择收货地址</text>
+      </view>
+      <text class="address-arrow">></text>
+    </view>
+
+    <!-- Clear Cart Button -->
+    <view class="clear-row">
+      <view class="clear-btn" bindtap="onClearCart">
+        <text>清空购物车</text>
+      </view>
+    </view>
+
+    <!-- Cart Items List -->
+    <view class="items-section card">
+      <view class="section-title">菜品明细</view>
+      <view class="cart-item-wrap" wx:for="{{cartItems}}" wx:key="dishId">
+        <view class="cart-item">
+          <image class="item-thumb" src="{{item.thumbnail || '/images/default-dish.png'}}" mode="aspectFill"></image>
+          <view class="item-info">
+            <text class="item-name">{{item.name}}</text>
+            <view class="item-price-row">
+              <text class="item-price">¥{{item.price}}</text>
+              <text class="item-energy" wx:if="{{item.energy}}">{{item.energy}}kcal</text>
+              <text class="pack-tag" wx:if="{{dineType === 'takeout'}}">打包</text>
+              <text class="pack-tag" wx:elif="{{item.isPack}}">打包</text>
+            </view>
+          </view>
+          <view class="item-actions">
+            <!-- Pack toggle: only for dine-in -->
+            <view class="pack-toggle" wx:if="{{dineType === 'dine_in'}}" bindtap="onTogglePack" data-dishid="{{item.dishId}}">
+              <text class="pack-label">打包</text>
+              <view class="pack-switch {{item.isPack ? 'pack-switch-on' : ''}}">
+                <view class="pack-switch-dot"></view>
+              </view>
+            </view>
+            <view class="quantity-selector">
+              <view class="qty-btn qty-btn-minus" bindtap="onMinusItem" data-dishid="{{item.dishId}}">-</view>
+              <text class="qty-num">{{item.quantity}}</text>
+              <view class="qty-btn qty-btn-plus" bindtap="onAddItem" data-dishid="{{item.dishId}}">+</view>
+            </view>
+          </view>
+        </view>
+        <!-- Per-item remark -->
+        <view class="item-remark-row">
+          <input
+            class="item-remark-input"
+            placeholder="添加备注（口味、忌口等）"
+            value="{{item.remark}}"
+            data-dishid="{{item.dishId}}"
+            bindinput="onRemarkInput"
+            maxlength="50"
+          />
+        </view>
+      </view>
+    </view>
+
+    <!-- Order Note Section -->
+    <view class="note-section card">
+      <view class="note-label">订单备注</view>
+      <textarea
+        class="note-input"
+        placeholder="整单备注（如送餐时间等）"
+        value="{{note}}"
+        bindinput="onNoteInput"
+        maxlength="200"
+        auto-height
+      ></textarea>
+      <view class="note-history" wx:if="{{noteHistory.length > 0}}">
+        <text class="note-history-label">常用备注：</text>
+        <view class="note-history-list">
+          <view
+            class="note-history-chip {{note === item ? 'note-history-chip--active' : ''}}"
+            wx:for="{{noteHistory}}"
+            wx:key="*this"
+            data-note="{{item}}"
+            bindtap="onSelectNote"
+          >{{item}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Price Summary -->
+    <view class="summary-section card">
+      <view class="summary-row">
+        <text class="summary-label">菜品小计</text>
+        <text class="summary-value">¥{{subtotal}}</text>
+      </view>
+      <view class="summary-row" wx:if="{{packFee > 0}}">
+        <text class="summary-label">打包费</text>
+        <text class="summary-value">¥{{packFee}}</text>
+      </view>
+      <view class="summary-row" wx:if="{{dineType === 'takeout'}}">
+        <text class="summary-label">配送费</text>
+        <text class="summary-value">¥{{deliveryFee}}</text>
+      </view>
+
+      <!-- Points -->
+      <view class="summary-row points-row" wx:if="{{pointsBalance > 0}}">
+        <view class="points-left">
+          <text class="summary-label">积分抵扣</text>
+          <text class="points-hint">（可用{{pointsBalance}}积分抵¥{{pointsBalance / 100}}）</text>
+        </view>
+        <view class="points-right">
+          <text class="points-discount" wx:if="{{usePoints}}">-¥{{pointsDiscount}}</text>
+          <view class="points-switch {{usePoints ? 'points-switch-on' : ''}}" bindtap="onTogglePoints">
+            <view class="points-switch-dot"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="divider"></view>
+      <view class="summary-row summary-total-row">
+        <text class="summary-label">合计</text>
+        <text class="summary-total">¥{{totalAmount}}</text>
+      </view>
+    </view>
+
+    <!-- Bottom spacer -->
+    <view class="bottom-spacer"></view>
+  </view>
+
+  <!-- Fixed Bottom Submit Bar -->
+  <view class="bottom-bar" wx:if="{{cartItems.length > 0}}">
+    <view class="bottom-left">
+      <text class="bottom-total-label">合计：</text>
+      <text class="bottom-total-amount">¥{{totalAmount}}</text>
+    </view>
+    <view class="bottom-submit-btn" bindtap="onSubmit">下单并支付</view>
+  </view>
+
+</view>

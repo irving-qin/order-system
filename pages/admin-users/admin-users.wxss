@@ -1,0 +1,216 @@
+/* 用户列表 */
+.user-scroll {
+  height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.user-list {
+  padding-top: 8rpx;
+}
+
+.user-card {
+  margin-bottom: 0;
+}
+
+.user-main {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 16rpx;
+}
+
+.user-avatar {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.user-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.user-nickname {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 12rpx;
+}
+
+/* 角色标签 */
+.role-badge {
+  display: inline-block;
+  padding: 2rpx 16rpx;
+  border-radius: 12rpx;
+  font-size: 22rpx;
+  color: #fff;
+}
+
+.role-guest {
+  background-color: #999;
+}
+
+.role-staff {
+  background-color: #4A90D9;
+}
+
+.role-owner {
+  background-color: #DAA520;
+}
+
+.user-phone {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 4rpx;
+}
+
+.user-reg-time {
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 4rpx;
+}
+
+.user-birthday {
+  font-size: 22rpx;
+  color: #DAA520;
+}
+
+/* 操作按钮 */
+.user-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.btn-user-action {
+  padding: 10rpx 24rpx;
+  border-radius: 24rpx;
+  font-size: 26rpx;
+  margin-left: 16rpx;
+}
+
+.btn-change-role {
+  background: #E64340;
+  color: #fff;
+}
+
+.btn-reset-birthday {
+  background: #fff;
+  color: #FF8C00;
+  border: 1rpx solid #FF8C00;
+}
+
+/* 角色选择弹窗 */
+.role-picker-panel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 560rpx;
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  z-index: 101;
+}
+
+.role-picker-header {
+  margin-bottom: 24rpx;
+}
+
+.role-picker-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.role-picker-user {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.role-picker-list {
+  margin-bottom: 16rpx;
+}
+
+.role-picker-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.role-picker-item:last-child {
+  border-bottom: none;
+}
+
+.role-radio {
+  width: 40rpx;
+  height: 40rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+}
+
+.role-radio-active {
+  border-color: #E64340;
+}
+
+.role-radio-dot {
+  width: 24rpx;
+  height: 24rpx;
+  background: #E64340;
+  border-radius: 50%;
+}
+
+.role-picker-label {
+  flex: 1;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.role-badge-preview {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  border-radius: 12rpx;
+  font-size: 22rpx;
+  color: #fff;
+}
+
+.role-picker-cancel {
+  text-align: center;
+  padding: 16rpx;
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 0;
+  color: #999;
+}
+
+.empty-text {
+  font-size: 28rpx;
+}
+
+.list-bottom-safe {
+  height: 120rpx;
+}

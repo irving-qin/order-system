@@ -1,0 +1,56 @@
+<!-- 员工列表 -->
+<scroll-view class="staff-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+  <view wx:if="{{staffList.length > 0}}" class="staff-list">
+    <view class="staff-card card" wx:for="{{staffList}}" wx:key="id">
+      <!-- 员工信息 -->
+      <view class="staff-header">
+        <view class="staff-info">
+          <text class="staff-name">{{item.nickname || item.name || '未命名员工'}}</text>
+          <text class="staff-no">工号：{{item.staffNo || '无'}}</text>
+        </view>
+      </view>
+
+      <!-- 权限开关 -->
+      <view class="permission-list">
+        <view class="permission-row">
+          <text class="permission-label">菜品管理</text>
+          <switch
+            checked="{{item.canManageMenu}}"
+            color="#E64340"
+            data-userid="{{item.id}}"
+            data-permission="canManageMenu"
+            bindchange="onTogglePermission"
+          />
+        </view>
+        <view class="permission-row">
+          <text class="permission-label">订单管理</text>
+          <switch
+            checked="{{item.canManageOrders}}"
+            color="#E64340"
+            data-userid="{{item.id}}"
+            data-permission="canManageOrders"
+            bindchange="onTogglePermission"
+          />
+        </view>
+        <view class="permission-row">
+          <text class="permission-label">评论管理</text>
+          <switch
+            checked="{{item.canManageReviews}}"
+            color="#E64340"
+            data-userid="{{item.id}}"
+            data-permission="canManageReviews"
+            bindchange="onTogglePermission"
+          />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{staffList.length === 0}}" class="empty-state">
+    <text class="empty-text">暂无员工账户</text>
+    <text class="empty-hint">请先在"账户管理"中将用户角色设为员工</text>
+  </view>
+
+  <view class="list-bottom-safe"></view>
+</scroll-view>

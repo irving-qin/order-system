@@ -1,0 +1,169 @@
+<!-- Order Confirm Page -->
+<view class="confirm-page">
+
+  <!-- Order Type Badge -->
+  <view class="order-type-section card">
+    <view class="order-type-badge {{dineType === 'dine_in' ? 'badge-dine' : 'badge-takeout'}}">
+      <text class="type-icon">{{dineType === 'dine_in' ? '🍽' : '📦'}}</text>
+      <text class="type-text">{{dineType === 'dine_in' ? '堂食' : '外卖'}}</text>
+    </view>
+    <!-- Table Number for dine-in -->
+    <view class="table-info" wx:if="{{dineType === 'dine_in' && tableNo}}">
+      <text class="table-label">桌号：</text>
+      <text class="table-value">{{tableNo}}</text>
+    </view>
+  </view>
+
+  <!-- Address Card for takeout -->
+  <view class="address-section card" wx:if="{{dineType === 'takeout'}}" bindtap="onSelectAddress">
+    <view class="address-content" wx:if="{{address}}">
+      <view class="address-top">
+        <text class="address-name">{{address.name}}</text>
+        <text class="address-phone">{{address.phone}}</text>
+      </view>
+      <text class="address-detail">{{address.address}}</text>
+    </view>
+    <view class="address-empty" wx:else>
+      <text class="address-empty-text">添加收货地址</text>
+    </view>
+    <text class="address-arrow">></text>
+  </view>
+
+  <!-- Divider -->
+  <view class="section-divider"></view>
+
+  <!-- Items List -->
+  <view class="items-section card" wx:if="{{cartSummary}}">
+    <view class="section-header">
+      <text class="section-title">菜品明细</text>
+      <text class="section-count">共{{cartSummary.count}}件</text>
+    </view>
+    <view class="confirm-item" wx:for="{{cartSummary.items}}" wx:key="dishId">
+      <image class="item-thumb" src="{{item.thumbnail || '/images/default-dish.png'}}" mode="aspectFill"></image>
+      <view class="item-detail">
+        <view class="item-name-row">
+          <text class="item-name">{{item.name}}</text>
+          <text class="item-pack-tag" wx:if="{{item.isPack}}">打包</text>
+        </view>
+        <view class="item-bottom-row">
+          <text class="item-qty">x{{item.quantity}}</text>
+          <text class="item-price">¥{{item.price * item.quantity}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Divider -->
+  <view class="section-divider"></view>
+
+  <!-- Note Section -->
+  <view class="note-section card">
+    <view class="note-label">备注</view>
+    <textarea
+      class="note-input"
+      placeholder="添加备注（口味、忌口等）"
+      value="{{note}}"
+      bindinput="onNoteInput"
+      maxlength="200"
+      auto-height
+    ></textarea>
+    <!-- Note History -->
+    <view class="note-history" wx:if="{{noteHistory.length > 0}}">
+      <text class="note-history-label">常用备注：</text>
+      <view class="note-history-list">
+        <view
+          class="note-history-chip {{note === item ? 'note-history-chip--active' : ''}}"
+          wx:for="{{noteHistory}}"
+          wx:key="*this"
+          data-note="{{item}}"
+          bindtap="onSelectNote"
+        >{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Divider -->
+  <view class="section-divider"></view>
+
+  <!-- Price Breakdown -->
+  <view class="price-section card" wx:if="{{cartSummary}}">
+    <view class="price-row">
+      <text class="price-label">菜品小计</text>
+      <text class="price-value">¥{{cartSummary.subtotal}}</text>
+    </view>
+    <view class="price-row" wx:if="{{cartSummary.packFee > 0}}">
+      <text class="price-label">打包费</text>
+      <text class="price-value">¥{{cartSummary.packFee}}</text>
+    </view>
+    <view class="price-row" wx:if="{{dineType === 'takeout'}}">
+      <text class="price-label">配送费</text>
+      <text class="price-value">¥{{deliveryFee}}</text>
+    </view>
+
+    <!-- Points Discount -->
+    <view class="price-row points-row">
+      <view class="points-left">
+        <text class="price-label">积分抵扣</text>
+        <text class="points-hint" wx:if="{{pointsBalance > 0}}">（可用{{pointsBalance}}积分抵扣¥{{pointsBalance / 100}}）</text>
+        <text class="points-hint" wx:else>（暂无可用积分）</text>
+      </view>
+      <view class="points-right">
+        <text class="points-discount" wx:if="{{usePoints}}">-¥{{pointsDiscount}}</text>
+        <view class="points-switch {{usePoints ? 'points-switch-on' : ''}}" bindtap="onTogglePoints">
+          <view class="points-switch-dot"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="divider"></view>
+
+    <!-- Total -->
+    <view class="price-row total-row">
+      <text class="total-label">合计</text>
+      <text class="total-amount">¥{{totalAmount}}</text>
+    </view>
+  </view>
+
+  <!-- Divider -->
+  <view class="section-divider"></view>
+
+  <!-- Payment Method Section -->
+  <view class="payment-section card" wx:if="{{cartSummary}}">
+    <view class="section-header">
+      <text class="section-title">支付方式</text>
+    </view>
+
+    <!-- Balance Payment -->
+    <view class="payment-row" bindtap="onToggleBalance">
+      <view class="payment-check {{useBalance ? 'payment-check--active' : ''}}">
+        <text wx:if="{{useBalance}}">✓</text>
+      </view>
+      <view class="payment-info">
+        <text class="payment-name">余额支付</text>
+        <text class="payment-hint">（余额：¥{{userBalance}}）</text>
+      </view>
+      <text class="payment-amount" wx:if="{{useBalance}}">¥{{balancePayAmount}}</text>
+    </view>
+
+    <!-- WeChat Payment -->
+    <view class="payment-row">
+      <view class="payment-check payment-check--active">
+        <text>✓</text>
+      </view>
+      <view class="payment-info">
+        <text class="payment-name">微信支付</text>
+        <text class="payment-hint">（自动补足差额）</text>
+      </view>
+      <text class="payment-amount" wx:if="{{wechatPayAmount > 0}}">¥{{wechatPayAmount}}</text>
+    </view>
+  </view>
+
+  <!-- Bottom spacer -->
+  <view class="bottom-spacer"></view>
+
+  <!-- Fixed Bottom Submit -->
+  <view class="submit-bar {{(!cartSummary || !cartSummary.items || cartSummary.items.length === 0 || (dineType === 'takeout' && !address)) ? 'submit-bar--disabled' : ''}}" bindtap="onSubmit">
+    <text class="submit-text">提交订单 ¥{{totalAmount}}</text>
+  </view>
+
+</view>

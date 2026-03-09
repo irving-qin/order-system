@@ -1,0 +1,176 @@
+/* 筛选栏 */
+.filter-bar {
+  display: flex;
+  flex-direction: row;
+  background: #fff;
+  padding: 16rpx 24rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.filter-item {
+  flex: 1;
+  margin-right: 16rpx;
+}
+
+.filter-item:last-child {
+  margin-right: 0;
+}
+
+.filter-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 14rpx 20rpx;
+}
+
+.filter-picker-text {
+  font-size: 26rpx;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+.filter-arrow {
+  font-size: 20rpx;
+  color: #999;
+  margin-left: 8rpx;
+}
+
+/* 评论列表 */
+.review-scroll {
+  height: calc(100vh - 80rpx);
+  background-color: #f5f5f5;
+}
+
+.review-list {
+  padding-top: 8rpx;
+}
+
+.review-card {
+  margin-bottom: 0;
+}
+
+/* 评论头部 */
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12rpx;
+}
+
+.review-user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.review-username {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.review-dish-name {
+  font-size: 24rpx;
+  color: #4A90D9;
+  margin-top: 4rpx;
+}
+
+.review-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+/* 星级评分 */
+.star-rating {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.star {
+  font-size: 30rpx;
+  margin-right: 4rpx;
+}
+
+.star-active {
+  color: #FFD700;
+}
+
+.star-inactive {
+  color: #ddd;
+}
+
+/* 评论内容 */
+.review-content {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 12rpx;
+}
+
+/* 标签 */
+.review-tags {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 16rpx;
+}
+
+.review-tag {
+  display: inline-block;
+  padding: 4rpx 16rpx;
+  background: #f5f5f5;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  color: #666;
+  margin-right: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+/* 可见性切换 */
+.review-footer {
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.visibility-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.visibility-label {
+  font-size: 26rpx;
+}
+
+.visible-on {
+  color: #27AE60;
+}
+
+.visible-off {
+  color: #999;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 0;
+  color: #999;
+}
+
+.empty-text {
+  font-size: 28rpx;
+}
+
+.list-bottom-safe {
+  height: 120rpx;
+}

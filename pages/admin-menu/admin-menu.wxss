@@ -1,0 +1,425 @@
+/* 菜品列表 */
+.dish-scroll {
+  height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.dish-list {
+  padding-top: 8rpx;
+  padding-bottom: 120rpx;
+}
+
+.dish-card {
+  margin-bottom: 0;
+}
+
+.dish-card-main {
+  display: flex;
+  flex-direction: row;
+  margin-bottom: 16rpx;
+}
+
+.dish-thumb {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.dish-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dish-name-row {
+  display: flex;
+  align-items: center;
+}
+
+.dish-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 12rpx;
+}
+
+.dish-category-tag {
+  display: inline-block;
+  padding: 2rpx 12rpx;
+  background: rgba(230, 67, 64, 0.1);
+  color: #E64340;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+}
+
+.dish-price-range {
+  font-size: 28rpx;
+  color: #E64340;
+  font-weight: bold;
+}
+
+.dish-availability {
+  margin-top: 4rpx;
+}
+
+.availability-text {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 菜品操作 */
+.dish-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.btn-dish-edit {
+  padding: 8rpx 24rpx;
+  background: #E64340;
+  color: #fff;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  margin-right: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.btn-dish-toggle {
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 22rpx;
+  margin-right: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.toggle-on {
+  background: #E8F5E9;
+  color: #27AE60;
+  border: 1rpx solid #27AE60;
+}
+
+.toggle-off {
+  background: #f5f5f5;
+  color: #999;
+  border: 1rpx solid #ddd;
+}
+
+/* 浮动添加按钮 */
+.fab-add {
+  position: fixed;
+  right: 40rpx;
+  bottom: 80rpx;
+  width: 100rpx;
+  height: 100rpx;
+  background: #E64340;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 20rpx rgba(230, 67, 64, 0.4);
+  z-index: 50;
+}
+
+.fab-icon {
+  font-size: 56rpx;
+  color: #fff;
+  line-height: 1;
+}
+
+/* 编辑表单页 */
+.form-page {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #f5f5f5;
+  z-index: 100;
+}
+
+.form-scroll {
+  height: 100vh;
+  padding: 0 24rpx;
+}
+
+.form-section {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-top: 16rpx;
+}
+
+.form-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.form-label {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+  display: block;
+}
+
+.form-input {
+  height: 72rpx;
+  background: #f9f9f9;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+}
+
+.form-textarea {
+  width: 100%;
+  min-height: 160rpx;
+  background: #f9f9f9;
+  border-radius: 12rpx;
+  padding: 16rpx 24rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.form-textarea-sm {
+  width: 100%;
+  min-height: 100rpx;
+  background: #f9f9f9;
+  border-radius: 12rpx;
+  padding: 16rpx 24rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.form-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72rpx;
+  background: #f9f9f9;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  font-size: 28rpx;
+}
+
+.form-arrow {
+  font-size: 20rpx;
+  color: #999;
+}
+
+/* 过敏原复选框 */
+.allergen-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.allergen-item {
+  display: flex;
+  align-items: center;
+  width: 50%;
+  padding: 12rpx 0;
+  box-sizing: border-box;
+}
+
+.allergen-checkbox {
+  width: 36rpx;
+  height: 36rpx;
+  border: 2rpx solid #ddd;
+  border-radius: 6rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12rpx;
+  font-size: 24rpx;
+  color: #fff;
+}
+
+.allergen-checkbox.checked {
+  background: #E64340;
+  border-color: #E64340;
+}
+
+.allergen-text {
+  font-size: 26rpx;
+  color: #333;
+}
+
+/* 图片上传网格 */
+.image-grid {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.image-item {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  margin-right: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.image-preview {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+}
+
+.image-delete {
+  position: absolute;
+  top: -10rpx;
+  right: -10rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: #E64340;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 28rpx;
+}
+
+.image-add {
+  width: 160rpx;
+  height: 160rpx;
+  border: 2rpx dashed #ddd;
+  border-radius: 12rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16rpx;
+}
+
+.image-add-icon {
+  font-size: 48rpx;
+  color: #ccc;
+}
+
+.image-add-text {
+  font-size: 22rpx;
+  color: #ccc;
+  margin-top: 4rpx;
+}
+
+/* 门店价格表 */
+.store-price-table {
+  border: 1rpx solid #f0f0f0;
+  border-radius: 12rpx;
+  overflow: hidden;
+}
+
+.store-price-header {
+  display: flex;
+  background: #f9f9f9;
+  padding: 16rpx;
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #666;
+}
+
+.store-price-row {
+  display: flex;
+  align-items: center;
+  padding: 16rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.spt-col-name {
+  flex: 2;
+  font-size: 24rpx;
+  color: #333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spt-col-price {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.spt-price-input {
+  width: 120rpx;
+  height: 56rpx;
+  background: #f9f9f9;
+  border-radius: 8rpx;
+  padding: 0 12rpx;
+  font-size: 26rpx;
+  text-align: center;
+}
+
+.spt-col-stock {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.spt-stock-input {
+  width: 100rpx;
+  height: 56rpx;
+  background: #f9f9f9;
+  border-radius: 8rpx;
+  padding: 0 12rpx;
+  font-size: 26rpx;
+  text-align: center;
+}
+
+.spt-col-status {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+/* 表单操作按钮 */
+.form-actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 24rpx 0;
+  margin-top: 16rpx;
+}
+
+.btn-form-cancel {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  background: #f5f5f5;
+  color: #666;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  margin-right: 16rpx;
+}
+
+.btn-form-submit {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  background: #E64340;
+  color: #fff;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 0;
+  color: #999;
+}
+
+.empty-text {
+  font-size: 28rpx;
+}
+
+.list-bottom-safe {
+  height: 120rpx;
+}

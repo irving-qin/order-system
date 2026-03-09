@@ -1,0 +1,72 @@
+<!-- 消费总结页面 -->
+<view class="summary-page">
+  <!-- 概览卡片 -->
+  <view class="overview-row">
+    <view class="overview-card">
+      <text class="overview-label">本月消费</text>
+      <text class="overview-value">¥{{monthTotal}}</text>
+    </view>
+    <view class="overview-card">
+      <text class="overview-label">订单数</text>
+      <text class="overview-value">{{monthOrders}}</text>
+    </view>
+    <view class="overview-card">
+      <text class="overview-label">客单价</text>
+      <text class="overview-value">¥{{avgPerOrder}}</text>
+    </view>
+  </view>
+
+  <!-- 消费趋势 -->
+  <view class="section-card">
+    <text class="section-title">近6个月消费趋势</text>
+    <view class="chart-area" wx:if="{{trend.length > 0}}">
+      <view class="bar-chart">
+        <view class="bar-column" wx:for="{{trend}}" wx:key="month">
+          <text class="bar-amount" wx:if="{{item.amount > 0}}">¥{{item.amount}}</text>
+          <view class="bar" style="height: {{item.barHeight}}rpx;"></view>
+          <text class="bar-label">{{item.monthLabel}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty-chart" wx:if="{{trend.length === 0}}">
+      <text class="empty-chart-text">暂无消费数据</text>
+    </view>
+  </view>
+
+  <!-- 常点菜品TOP5 -->
+  <view class="section-card">
+    <text class="section-title">常点菜品TOP5</text>
+    <view class="top-dishes-list" wx:if="{{topDishes.length > 0}}">
+      <view class="top-dish-item" wx:for="{{topDishes}}" wx:key="name">
+        <view class="rank-badge" style="background-color: {{item.medalColor}};">
+          <text class="rank-text">{{item.rank}}</text>
+        </view>
+        <text class="dish-name">{{item.name}}</text>
+        <text class="dish-count">{{item.count}}次</text>
+      </view>
+    </view>
+    <view class="empty-chart" wx:if="{{topDishes.length === 0}}">
+      <text class="empty-chart-text">暂无数据</text>
+    </view>
+  </view>
+
+  <!-- 消费分类 -->
+  <view class="section-card">
+    <text class="section-title">消费分类</text>
+    <view class="category-list" wx:if="{{categoryBreakdown.length > 0}}">
+      <view class="category-item" wx:for="{{categoryBreakdown}}" wx:key="category">
+        <view class="category-header">
+          <text class="category-name">{{item.category}}</text>
+          <text class="category-percent">{{item.percent}}%</text>
+        </view>
+        <view class="progress-bar-bg">
+          <view class="progress-bar-fill" style="width: {{item.barWidth}}%; background-color: {{item.color}};"></view>
+        </view>
+        <text class="category-amount">¥{{item.amount}}</text>
+      </view>
+    </view>
+    <view class="empty-chart" wx:if="{{categoryBreakdown.length === 0}}">
+      <text class="empty-chart-text">暂无数据</text>
+    </view>
+  </view>
+</view>

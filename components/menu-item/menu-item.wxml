@@ -1,0 +1,71 @@
+<view class="menu-item">
+  <!-- 左侧缩略图 -->
+  <view class="menu-item__thumb-wrap" bindtap="onImageTap">
+    <image
+      class="menu-item__thumb"
+      src="{{dish.thumbnail}}"
+      mode="aspectFill"
+    />
+    <!-- 热门标签 -->
+    <view
+      wx:if="{{dish.hotTag}}"
+      class="menu-item__hot-tag"
+      style="background-color: {{dish.hotTag.color || '#ff4d4f'}};"
+    >
+      {{dish.hotTag.tag}}
+    </view>
+  </view>
+
+  <!-- 右侧信息区域 -->
+  <view class="menu-item__info">
+    <!-- 名称行 -->
+    <view class="menu-item__header">
+      <text class="menu-item__name">{{dish.name}}</text>
+      <view class="menu-item__favorite" bindtap="onFavoriteTap">
+        <text class="menu-item__heart {{isFavorite ? 'menu-item__heart--active' : ''}}">{{isFavorite ? '♥' : '♡'}}</text>
+      </view>
+    </view>
+
+    <!-- 描述 -->
+    <text class="menu-item__desc">{{dish.description}}</text>
+
+    <!-- 标签列表 -->
+    <view class="menu-item__tags" wx:if="{{dish.tags && dish.tags.length > 0}}">
+      <text
+        class="menu-item__tag-item"
+        wx:for="{{dish.tags}}"
+        wx:key="*this"
+      >{{item}}</text>
+    </view>
+
+    <!-- 月售数量 -->
+    <text class="menu-item__sales" wx:if="{{dish.salesCount > 0}}">月售 {{dish.salesCount}}</text>
+
+    <!-- 底部：价格 + 数量控制 -->
+    <view class="menu-item__bottom">
+      <view class="menu-item__price-wrap">
+        <text class="menu-item__currency">¥</text>
+        <text class="menu-item__price">{{dish.price}}</text>
+      </view>
+
+      <view class="menu-item__controls">
+        <!-- 减少按钮（数量大于0才显示） -->
+        <view
+          wx:if="{{quantity > 0}}"
+          class="menu-item__btn menu-item__btn--minus"
+          bindtap="onMinus"
+        >
+          <text class="menu-item__btn-text">-</text>
+        </view>
+
+        <!-- 数量显示（数量大于0才显示） -->
+        <text wx:if="{{quantity > 0}}" class="menu-item__quantity">{{quantity}}</text>
+
+        <!-- 增加按钮 -->
+        <view class="menu-item__btn menu-item__btn--add" bindtap="onAdd">
+          <text class="menu-item__btn-text">+</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

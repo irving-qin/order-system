@@ -1,0 +1,97 @@
+<!-- 遮罩层 -->
+<view
+  class="cart-bar__mask {{showDetail ? 'cart-bar__mask--show' : ''}}"
+  wx:if="{{showDetail}}"
+  bindtap="hideDetail"
+/>
+
+<!-- 购物车详情弹窗 -->
+<view class="cart-bar__popup {{showDetail ? 'cart-bar__popup--show' : ''}}">
+  <!-- 弹窗头部 -->
+  <view class="cart-bar__popup-header">
+    <text class="cart-bar__popup-title">已选商品</text>
+    <view class="cart-bar__clear-btn" bindtap="onClear">
+      <text class="cart-bar__clear-icon">🗑</text>
+      <text class="cart-bar__clear-text">清空</text>
+    </view>
+  </view>
+
+  <!-- 商品列表 -->
+  <scroll-view class="cart-bar__popup-list" scroll-y="true">
+    <view
+      class="cart-bar__popup-item"
+      wx:for="{{cartItems}}"
+      wx:key="dishId"
+    >
+      <image class="cart-bar__popup-item-thumb" src="{{item.thumbnail || '/images/default-dish.png'}}" mode="aspectFill"></image>
+      <view class="cart-bar__popup-item-info">
+        <text class="cart-bar__popup-item-name">{{item.name}}</text>
+        <view class="cart-bar__popup-item-price-wrap">
+          <text class="cart-bar__popup-item-currency">¥</text>
+          <text class="cart-bar__popup-item-price">{{item.price}}</text>
+          <text class="cart-bar__popup-item-energy" wx:if="{{item.energy}}">{{item.energy}}kcal</text>
+        </view>
+      </view>
+
+      <view class="cart-bar__popup-controls">
+        <view
+          class="cart-bar__popup-btn cart-bar__popup-btn--minus"
+          data-dish="{{item}}"
+          bindtap="onMinus"
+        >
+          <text class="cart-bar__popup-btn-text">-</text>
+        </view>
+        <text class="cart-bar__popup-qty">{{item.quantity}}</text>
+        <view
+          class="cart-bar__popup-btn cart-bar__popup-btn--add"
+          data-dish="{{item}}"
+          bindtap="onAdd"
+        >
+          <text class="cart-bar__popup-btn-text">+</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 合计 -->
+  <view class="cart-bar__popup-footer" wx:if="{{cartCount > 0}}">
+    <text class="cart-bar__popup-footer-label">合计</text>
+    <view class="cart-bar__popup-footer-price">
+      <text class="cart-bar__popup-footer-currency">¥</text>
+      <text class="cart-bar__popup-footer-amount">{{cartTotal}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 底部购物车栏 -->
+<view class="cart-bar">
+  <!-- 左侧购物车图标 -->
+  <view class="cart-bar__left" bindtap="toggleDetail">
+    <view class="cart-bar__icon-wrap {{cartCount > 0 ? 'cart-bar__icon-wrap--active' : ''}}">
+      <text class="cart-bar__icon">🛒</text>
+      <view class="cart-bar__badge" wx:if="{{cartCount > 0}}">
+        <text class="cart-bar__badge-text">{{cartCount > 99 ? '99+' : cartCount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 中间价格区域 -->
+  <view class="cart-bar__middle" bindtap="toggleDetail">
+    <view wx:if="{{cartCount > 0}}" class="cart-bar__price-wrap">
+      <text class="cart-bar__currency">¥</text>
+      <text class="cart-bar__total-price">{{cartTotal}}</text>
+    </view>
+    <text wx:else class="cart-bar__empty-text">购物车是空的</text>
+  </view>
+
+  <!-- 右侧结算按钮 -->
+  <view
+    class="cart-bar__checkout {{cartCount > 0 ? 'cart-bar__checkout--active' : ''}}"
+    bindtap="onCheckout"
+  >
+    <text class="cart-bar__checkout-text">去结算</text>
+  </view>
+</view>
+
+<!-- 底部占位 -->
+<view class="cart-bar__placeholder" />

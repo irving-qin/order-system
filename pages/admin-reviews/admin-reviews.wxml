@@ -1,0 +1,78 @@
+<!-- 筛选栏 -->
+<view class="filter-bar">
+  <view class="filter-item">
+    <picker mode="selector" range="{{dishNames}}" value="{{dishPickerIndex}}" bindchange="onDishFilter">
+      <view class="filter-picker">
+        <text class="filter-picker-text">{{dishPickerIndex === 0 ? '全部菜品' : dishNames[dishPickerIndex]}}</text>
+        <text class="filter-arrow">&#x25BC;</text>
+      </view>
+    </picker>
+  </view>
+  <view class="filter-item">
+    <picker mode="selector" range="{{ratingOptions}}" value="{{ratingPickerIndex}}" bindchange="onRatingFilter">
+      <view class="filter-picker">
+        <text class="filter-picker-text">{{ratingOptions[ratingPickerIndex]}}</text>
+        <text class="filter-arrow">&#x25BC;</text>
+      </view>
+    </picker>
+  </view>
+</view>
+
+<!-- 评论列表 -->
+<scroll-view class="review-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+  <view wx:if="{{filteredReviews.length > 0}}" class="review-list">
+    <view class="review-card card" wx:for="{{filteredReviews}}" wx:key="id">
+      <!-- 用户信息行 -->
+      <view class="review-header">
+        <view class="review-user-info">
+          <text class="review-username">{{item.userName}}</text>
+          <text class="review-dish-name">{{item.dishName}}</text>
+        </view>
+        <text class="review-time">{{item.displayTime}}</text>
+      </view>
+
+      <!-- 星级评分 -->
+      <view class="star-rating">
+        <text
+          wx:for="{{item.starsArray}}"
+          wx:for-item="star"
+          wx:for-index="starIdx"
+          wx:key="starIdx"
+          class="star star-{{star}}"
+        >&#x2605;</text>
+      </view>
+
+      <!-- 评论内容 -->
+      <view class="review-content">
+        <text>{{item.content}}</text>
+      </view>
+
+      <!-- 标签 -->
+      <view class="review-tags" wx:if="{{item.tags && item.tags.length > 0}}">
+        <text class="review-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+      </view>
+
+      <!-- 可见性切换 -->
+      <view class="review-footer">
+        <view class="visibility-row">
+          <text class="visibility-label {{item.visible !== false ? 'visible-on' : 'visible-off'}}">
+            {{item.visible !== false ? '显示中' : '已隐藏'}}
+          </text>
+          <switch
+            checked="{{item.visible !== false}}"
+            color="#27AE60"
+            data-id="{{item.id}}"
+            bindchange="onToggleVisible"
+          />
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{filteredReviews.length === 0}}" class="empty-state">
+    <text class="empty-text">暂无评论</text>
+  </view>
+
+  <view class="list-bottom-safe"></view>
+</scroll-view>

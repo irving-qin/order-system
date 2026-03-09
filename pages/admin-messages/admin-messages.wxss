@@ -1,0 +1,303 @@
+/* 标签栏 */
+.tab-bar {
+  display: flex;
+  flex-direction: row;
+  background: #fff;
+  border-bottom: 1rpx solid #f0f0f0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 0;
+  position: relative;
+}
+
+.tab-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.tab-item--active .tab-label {
+  color: #E64340;
+  font-weight: bold;
+}
+
+.tab-underline {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 4rpx;
+  border-radius: 2rpx;
+  background-color: #E64340;
+}
+
+/* 消息列表 */
+.message-scroll {
+  height: calc(100vh - 70rpx);
+  background-color: #f5f5f5;
+}
+
+.message-list {
+  padding-top: 8rpx;
+}
+
+.message-card {
+  margin-bottom: 0;
+}
+
+.message-unread {
+  background-color: #FFFDE7;
+  border-left: 6rpx solid #FF8C00;
+}
+
+/* 消息头部 */
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16rpx;
+}
+
+.message-user-row {
+  display: flex;
+  align-items: center;
+}
+
+.message-username {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 12rpx;
+}
+
+.message-type-tag {
+  display: inline-block;
+  padding: 2rpx 12rpx;
+  background: rgba(74, 144, 217, 0.1);
+  color: #4A90D9;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+}
+
+.message-status-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.message-time {
+  font-size: 22rpx;
+  color: #999;
+  margin-bottom: 4rpx;
+}
+
+.message-status-badge {
+  display: inline-block;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  color: #fff;
+}
+
+.status-badge-submitted,
+.status-badge-pending {
+  background-color: #FF8C00;
+}
+
+.status-badge-read {
+  background-color: #4A90D9;
+}
+
+.status-badge-replied {
+  background-color: #27AE60;
+}
+
+/* 消息内容 */
+.message-content {
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 16rpx;
+}
+
+/* 图片附件 */
+.message-images {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 16rpx;
+}
+
+.message-image {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 8rpx;
+  margin-right: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+/* 已回复区域 */
+.message-reply-section {
+  background: #f0f9f0;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  margin-bottom: 16rpx;
+  margin-left: 24rpx;
+  border-left: 4rpx solid #27AE60;
+}
+
+.reply-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8rpx;
+}
+
+.reply-label {
+  font-size: 24rpx;
+  color: #27AE60;
+  font-weight: bold;
+}
+
+.reply-time {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.reply-content {
+  font-size: 26rpx;
+  color: #333;
+  line-height: 1.5;
+}
+
+/* 操作按钮 */
+.message-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.btn-msg-action {
+  padding: 10rpx 28rpx;
+  border-radius: 28rpx;
+  font-size: 26rpx;
+  margin-left: 16rpx;
+}
+
+.btn-mark-read {
+  background: #f5f5f5;
+  color: #666;
+}
+
+.btn-reply {
+  background: #E64340;
+  color: #fff;
+}
+
+/* 回复面板 */
+.reply-panel {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 32rpx;
+  padding-bottom: calc(32rpx + env(safe-area-inset-bottom));
+  z-index: 101;
+  max-height: 70vh;
+}
+
+.reply-panel-header {
+  margin-bottom: 16rpx;
+}
+
+.reply-panel-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.reply-panel-user {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.reply-panel-original {
+  background: #f9f9f9;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  margin-bottom: 20rpx;
+}
+
+.reply-panel-original-text {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+.reply-panel-textarea {
+  width: 100%;
+  min-height: 160rpx;
+  background: #f9f9f9;
+  border-radius: 12rpx;
+  padding: 16rpx 24rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+  margin-bottom: 24rpx;
+}
+
+.reply-panel-actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn-reply-cancel {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  background: #f5f5f5;
+  color: #666;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+  margin-right: 16rpx;
+}
+
+.btn-reply-submit {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  background: #E64340;
+  color: #fff;
+  border-radius: 40rpx;
+  font-size: 28rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 0;
+  color: #999;
+}
+
+.empty-text {
+  font-size: 28rpx;
+}
+
+.list-bottom-safe {
+  height: 120rpx;
+}

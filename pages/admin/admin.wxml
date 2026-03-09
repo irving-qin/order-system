@@ -1,0 +1,75 @@
+<!-- 生日客户弹窗 -->
+<view class="mask" wx:if="{{showBirthdayAlert}}" bindtap="onBirthdayDismiss">
+  <view class="birthday-alert" catchtap="">
+    <view class="birthday-header">
+      <text class="birthday-icon">&#x1F382;</text>
+      <text class="birthday-title">今日生日客户</text>
+    </view>
+    <view class="birthday-list">
+      <view class="birthday-item" wx:for="{{birthdayUsers}}" wx:key="id">
+        <view class="birthday-user-info">
+          <text class="birthday-name">{{item.nickname || item.name || '未知用户'}}</text>
+          <text class="birthday-phone">{{item.phone || ''}}</text>
+        </view>
+        <view class="birthday-actions">
+          <view
+            class="btn-birthday-discount"
+            data-userid="{{item.id}}"
+            data-username="{{item.nickname || item.name}}"
+            bindtap="onBirthdayDiscount"
+          >给予优惠</view>
+          <view class="btn-birthday-ignore" bindtap="onBirthdayDismiss">忽略</view>
+        </view>
+      </view>
+    </view>
+    <view class="birthday-close" bindtap="onBirthdayDismiss">
+      <text>关闭</text>
+    </view>
+  </view>
+</view>
+
+<!-- 今日统计卡片 -->
+<view class="stats-card card">
+  <view class="stats-title">今日概况</view>
+  <view class="stats-row">
+    <view class="stats-item">
+      <text class="stats-num">{{pendingOrderCount}}</text>
+      <text class="stats-label">待处理订单</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-item">
+      <text class="stats-num">{{unreadMessageCount}}</text>
+      <text class="stats-label">未读消息</text>
+    </view>
+  </view>
+</view>
+
+<!-- 角色标识 -->
+<view class="role-bar">
+  <text class="role-text">当前角色：</text>
+  <text class="role-badge role-{{role}}">{{role === 'owner' ? '老板' : '员工'}}</text>
+</view>
+
+<!-- 管理菜单网格 -->
+<view class="menu-grid">
+  <view
+    class="menu-item"
+    wx:for="{{menuItems}}"
+    wx:key="url"
+    data-url="{{item.url}}"
+    bindtap="navigateTo"
+  >
+    <view class="menu-icon icon-{{item.icon}}">
+      <text wx:if="{{item.icon === 'orders'}}">&#x1F4CB;</text>
+      <text wx:elif="{{item.icon === 'reviews'}}">&#x2B50;</text>
+      <text wx:elif="{{item.icon === 'messages'}}">&#x1F4E8;</text>
+      <text wx:elif="{{item.icon === 'menu'}}">&#x1F37D;</text>
+      <text wx:elif="{{item.icon === 'banners'}}">&#x1F5BC;</text>
+      <text wx:elif="{{item.icon === 'users'}}">&#x1F465;</text>
+      <text wx:elif="{{item.icon === 'permissions'}}">&#x1F511;</text>
+      <text wx:elif="{{item.icon === 'stores'}}">&#x1F3E0;</text>
+      <text wx:elif="{{item.icon === 'agreement'}}">&#x1F4C4;</text>
+    </view>
+    <text class="menu-label">{{item.label}}</text>
+  </view>
+</view>

@@ -1,0 +1,63 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/cart/cart",
+    "pages/order-confirm/order-confirm",
+    "pages/order-list/order-list",
+    "pages/order-detail/order-detail",
+    "pages/profile/profile",
+    "pages/points/points",
+    "pages/spend-summary/spend-summary",
+    "pages/address/address",
+    "pages/favorites/favorites",
+    "pages/feedback/feedback",
+    "pages/register/register",
+    "pages/login/login",
+    "pages/admin/admin",
+    "pages/admin-orders/admin-orders",
+    "pages/admin-reviews/admin-reviews",
+    "pages/admin-messages/admin-messages",
+    "pages/admin-menu/admin-menu",
+    "pages/admin-users/admin-users",
+    "pages/admin-permissions/admin-permissions",
+    "pages/admin-stores/admin-stores",
+    "pages/admin-banners/admin-banners",
+    "pages/admin-agreement/admin-agreement"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#E64340",
+    "navigationBarTitleText": "美味餐厅",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#E64340",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "点餐",
+        "iconPath": "images/tab-menu.png",
+        "selectedIconPath": "images/tab-menu-active.png"
+      },
+      {
+        "pagePath": "pages/order-list/order-list",
+        "text": "订单",
+        "iconPath": "images/tab-order.png",
+        "selectedIconPath": "images/tab-order-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab-profile.png",
+        "selectedIconPath": "images/tab-profile-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,67 @@
+.agreement-page {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 20rpx;
+}
+
+.editor-wrap {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 32rpx;
+}
+
+.editor-textarea {
+  width: 100%;
+  min-height: 400rpx;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.8;
+  box-sizing: border-box;
+}
+
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.btn-save {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  font-size: 32rpx;
+  color: #fff;
+  background-color: #07C160;
+  border-radius: 16rpx;
+  border: none;
+}
+
+.btn-save::after {
+  border: none;
+}
+
+.btn-reset {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  font-size: 30rpx;
+  color: #999;
+  background-color: #fff;
+  border-radius: 16rpx;
+  border: 1rpx solid #e0e0e0;
+}
+
+.btn-reset::after {
+  border: none;
+}

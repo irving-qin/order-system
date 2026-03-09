@@ -1,0 +1,29 @@
+<!-- 我的收藏页面 -->
+<view class="favorites-page">
+  <!-- 收藏列表 -->
+  <view class="favorites-list" wx:if="{{dishes.length > 0}}">
+    <view class="favorite-item-wrap" wx:for="{{dishes}}" wx:key="id">
+      <!-- 已下架遮罩 -->
+      <view class="unavailable-overlay" wx:if="{{!item.available}}">
+        <text class="unavailable-text">已下架</text>
+      </view>
+
+      <menu-item
+        dish="{{item}}"
+        quantity="{{item.cartQuantity}}"
+        isFavorite="{{true}}"
+        bind:add="onAddToCart"
+        bind:minus="onMinusFromCart"
+        bind:favorite="onRemoveFavorite"
+        bind:detail="onDishDetail"
+      />
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{dishes.length === 0}}">
+    <text class="empty-icon">❤</text>
+    <text class="empty-text">暂无收藏</text>
+    <button class="go-menu-btn" bindtap="goToMenu">去逛逛</button>
+  </view>
+</view>

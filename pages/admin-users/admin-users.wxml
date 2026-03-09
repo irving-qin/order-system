@@ -1,0 +1,75 @@
+<!-- 用户列表 -->
+<scroll-view class="user-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+  <view wx:if="{{users.length > 0}}" class="user-list">
+    <view class="user-card card" wx:for="{{users}}" wx:key="id">
+      <!-- 用户信息 -->
+      <view class="user-main">
+        <image
+          class="user-avatar"
+          src="{{item.avatar || '/images/avatars/default.png'}}"
+          mode="aspectFill"
+        />
+        <view class="user-info">
+          <view class="user-name-row">
+            <text class="user-nickname">{{item.nickname || '未命名用户'}}</text>
+            <text class="role-badge role-{{item.roleClass}}">{{item.roleText}}</text>
+          </view>
+          <text class="user-phone">{{item.phone || '无手机号'}}</text>
+          <text class="user-reg-time">注册时间：{{item.displayRegTime}}</text>
+          <text class="user-birthday" wx:if="{{item.hasBirthday}}">生日：{{item.displayBirthday}}</text>
+        </view>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="user-actions">
+        <view
+          class="btn-user-action btn-change-role"
+          data-id="{{item.id}}"
+          bindtap="onChangeRole"
+        >修改角色</view>
+        <view
+          wx:if="{{item.hasBirthday}}"
+          class="btn-user-action btn-reset-birthday"
+          data-id="{{item.id}}"
+          data-name="{{item.nickname}}"
+          bindtap="onResetBirthday"
+        >重置生日</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{users.length === 0}}" class="empty-state">
+    <text class="empty-text">暂无用户</text>
+  </view>
+
+  <view class="list-bottom-safe"></view>
+</scroll-view>
+
+<!-- 角色选择弹窗 -->
+<view class="mask" wx:if="{{showRolePicker}}" bindtap="onRolePickerCancel">
+  <view class="role-picker-panel" catchtap="">
+    <view class="role-picker-header">
+      <text class="role-picker-title">选择角色</text>
+      <text class="role-picker-user">用户：{{editingUser.nickname}}</text>
+    </view>
+    <view class="role-picker-list">
+      <view
+        class="role-picker-item"
+        wx:for="{{roles}}"
+        wx:key="*this"
+        data-index="{{index}}"
+        bindtap="onRolePick"
+      >
+        <view class="role-radio {{editingUser.role === item ? 'role-radio-active' : ''}}">
+          <view wx:if="{{editingUser.role === item}}" class="role-radio-dot"></view>
+        </view>
+        <text class="role-picker-label">{{roleLabels[index]}}</text>
+        <text class="role-badge-preview role-{{item}}">{{roleLabels[index]}}</text>
+      </view>
+    </view>
+    <view class="role-picker-cancel" bindtap="onRolePickerCancel">
+      <text>取消</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,326 @@
+<!-- pages/index/index.wxml -->
+<view class="page-container">
+
+  <!-- ===== 1. Store Selector Bar ===== -->
+  <view class="store-selector" bindtap="onStoreSelect">
+    <view class="store-selector-content">
+      <image class="store-icon" src="/images/tab-menu.png" mode="aspectFit" />
+      <text class="store-name">{{currentStore.name || '请选择门店'}}</text>
+      <text class="store-arrow">▾</text>
+    </view>
+    <view class="store-status {{currentStore.status === 'open' ? 'status-open' : 'status-closed'}}" wx:if="{{currentStore}}">
+      {{currentStore.status === 'open' ? '营业中' : '已打烊'}}
+    </view>
+  </view>
+
+  <!-- ===== Store Popup ===== -->
+  <view class="store-popup-mask" wx:if="{{showStorePopup}}" bindtap="onCloseStorePopup" catchtouchmove="preventBubble">
+    <view class="store-popup" catchtap="preventBubble">
+      <view class="popup-header">
+        <text class="popup-title">选择门店</text>
+        <view class="popup-close" bindtap="onCloseStorePopup">✕</view>
+      </view>
+      <scroll-view scroll-y class="store-list">
+        <view
+          class="store-item {{item.id === currentStore.id ? 'store-item-active' : ''}}"
+          wx:for="{{stores}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="onStorePick"
+        >
+          <view class="store-item-main">
+            <view class="store-item-name-row">
+              <text class="store-item-name">{{item.name}}</text>
+              <text class="store-item-badge {{item.status === 'open' ? 'badge-open' : 'badge-closed'}}">
+                {{item.status === 'open' ? '营业中' : '已打烊'}}
+              </text>
+            </view>
+            <view class="store-item-info">
+              <text class="store-item-address">{{item.address}}</text>
+            </view>
+            <view class="store-item-info">
+              <text class="store-item-hours">营业时间：{{item.businessHours}}</text>
+            </view>
+          </view>
+          <view class="store-item-check" wx:if="{{item.id === currentStore.id}}">✓</view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+
+  <!-- ===== 2. Swiper Banner ===== -->
+  <swiper
+    class="banner-swiper"
+    autoplay="{{true}}"
+    interval="{{3000}}"
+    circular="{{true}}"
+    indicator-dots="{{true}}"
+    indicator-color="rgba(255,255,255,0.4)"
+    indicator-active-color="#ffffff"
+    wx:if="{{banners.length > 0}}"
+  >
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <image
+        class="banner-image"
+        src="{{item.imageUrl}}"
+        mode="aspectFill"
+        data-id="{{item.id}}"
+        bindtap="onBannerTap"
+      />
+    </swiper-item>
+  </swiper>
+  <view class="banner-placeholder" wx:if="{{banners.length === 0}}">
+    <text class="banner-placeholder-text">暂无活动</text>
+  </view>
+
+  <!-- ===== 3. Search Bar ===== -->
+  <view class="search-section">
+    <view class="search-wrap">
+      <text class="search-icon">🔍</text>
+      <input
+        class="search-input-field"
+        placeholder="搜索菜品名称"
+        placeholder-class="search-placeholder"
+        value="{{searchKeyword}}"
+        bindinput="onSearchInput"
+        confirm-type="search"
+      />
+      <view class="search-clear" wx:if="{{searchKeyword}}" bindtap="onClearSearch">✕</view>
+    </view>
+  </view>
+
+  <!-- ===== 4. Main Content: Category Sidebar + Dish List ===== -->
+  <view class="main-content" style="height: {{mainContentHeight}}px;">
+
+    <!-- Left Category Sidebar -->
+    <scroll-view scroll-y class="category-sidebar" enhanced show-scrollbar="{{false}}">
+      <view
+        class="category-item {{currentCategoryId === item.id ? 'category-active' : ''}}"
+        wx:for="{{categories}}"
+        wx:key="id"
+        data-id="{{item.id}}"
+        bindtap="onCategoryTap"
+      >
+        <text class="category-name">{{item.name}}</text>
+        <text class="category-count" wx:if="{{item.count}}">{{item.count}}</text>
+      </view>
+    </scroll-view>
+
+    <!-- Right Dish List -->
+    <scroll-view
+      scroll-y
+      class="dish-list-area"
+      scroll-into-view="{{scrollToCategory}}"
+      scroll-with-animation="{{true}}"
+      bindscroll="onDishScroll"
+      enhanced
+      show-scrollbar="{{false}}"
+    >
+      <!-- If search results are empty -->
+      <view class="empty-search" wx:if="{{searchKeyword && filteredDishes.length === 0}}">
+        <text class="empty-search-text">未找到 "{{searchKeyword}}" 相关菜品</text>
+      </view>
+
+      <!-- If no dishes at all for this store -->
+      <view class="empty-search" wx:if="{{!searchKeyword && dishes.length === 0}}">
+        <text class="empty-search-text">当前门店暂无可点菜品</text>
+      </view>
+
+      <!-- Grouped by category -->
+      <block wx:for="{{categories}}" wx:key="id" wx:for-item="cat">
+        <view
+          class="category-section"
+          id="cat-section-{{cat.id}}"
+          data-catid="{{cat.id}}"
+        >
+          <!-- Category header -->
+          <view class="category-header">
+            <view class="category-header-line"></view>
+            <text class="category-header-text">{{cat.name}}</text>
+            <view class="category-header-line"></view>
+          </view>
+
+          <!-- Dish items -->
+          <block wx:for="{{filteredDishes}}" wx:key="id" wx:for-item="dish">
+            <view class="dish-card {{dish.soldOut ? 'dish-card--soldout' : ''}}" wx:if="{{dish.categoryId === cat.id}}">
+              <!-- Dish image (tappable for detail) -->
+              <view class="dish-image-wrap" data-id="{{dish.id}}" bindtap="onDishDetail">
+                <image class="dish-image" src="{{dish.thumbnail}}" mode="aspectFill" />
+                <view class="dish-hot-tag tag-{{dish.hotColor}}" wx:if="{{dish.hotTag}}">
+                  {{dish.hotTag}}
+                </view>
+                <!-- Sold out overlay -->
+                <view class="sold-out-overlay" wx:if="{{dish.soldOut}}">
+                  <text class="sold-out-text">已售罄</text>
+                </view>
+              </view>
+
+              <!-- Dish info -->
+              <view class="dish-info">
+                <view class="dish-name-row" data-id="{{dish.id}}" bindtap="onDishDetail">
+                  <text class="dish-name">{{dish.name}}</text>
+                </view>
+                <view class="dish-remark-row" wx:if="{{dish.remark}}" data-id="{{dish.id}}" bindtap="onDishDetail">
+                  <text class="dish-remark">{{dish.remark}}</text>
+                </view>
+                <view class="dish-tags-row" wx:if="{{dish.tags.length > 0}}">
+                  <text class="dish-tag" wx:for="{{dish.tags}}" wx:key="*this" wx:for-item="tag">{{tag}}</text>
+                </view>
+                <view class="dish-sales-row" wx:if="{{dish.salesCount.month}}">
+                  <text class="dish-sales">月售 {{dish.salesCount.month}}</text>
+                </view>
+                <!-- Price + Quantity -->
+                <view class="dish-bottom-row">
+                  <text class="dish-price {{dish.soldOut ? 'price-disabled' : ''}}">¥{{dish.price}}</text>
+                  <text class="dish-energy" wx:if="{{dish.energy}}">{{dish.energy}}kcal</text>
+                  <view class="dish-quantity-controls" wx:if="{{!dish.soldOut}}">
+                    <view
+                      class="qty-btn qty-btn-minus"
+                      wx:if="{{dish.quantity > 0}}"
+                      data-id="{{dish.id}}"
+                      catchtap="onMinusFromCart"
+                    >−</view>
+                    <text class="qty-num" wx:if="{{dish.quantity > 0}}">{{dish.quantity}}</text>
+                    <view
+                      class="qty-btn qty-btn-plus"
+                      data-id="{{dish.id}}"
+                      catchtap="onAddToCart"
+                    >+</view>
+                  </view>
+                  <text class="sold-out-label" wx:if="{{dish.soldOut}}">已售罄</text>
+                </view>
+              </view>
+            </view>
+          </block>
+        </view>
+      </block>
+
+      <!-- Bottom spacer for scroll -->
+      <view class="dish-list-bottom-spacer"></view>
+    </scroll-view>
+  </view>
+
+  <!-- ===== Dish Detail Popup ===== -->
+  <view class="detail-popup-mask" wx:if="{{showDishDetail}}" bindtap="closeDishDetail" catchtouchmove="preventBubble">
+    <view class="detail-popup" catchtap="preventBubble">
+      <!-- Close button -->
+      <view class="detail-close" bindtap="closeDishDetail">✕</view>
+
+      <scroll-view scroll-y class="detail-scroll">
+        <!-- Dish images swiper -->
+        <swiper
+          class="detail-swiper"
+          autoplay="{{true}}"
+          interval="{{4000}}"
+          circular="{{true}}"
+          indicator-dots="{{selectedDish.images.length > 1}}"
+          indicator-color="rgba(255,255,255,0.4)"
+          indicator-active-color="#ffffff"
+          wx:if="{{selectedDish.images.length > 0}}"
+        >
+          <swiper-item wx:for="{{selectedDish.images}}" wx:key="*this">
+            <image class="detail-dish-image" src="{{item}}" mode="aspectFill" />
+          </swiper-item>
+        </swiper>
+
+        <!-- Dish basic info -->
+        <view class="detail-info-section">
+          <view class="detail-name-row">
+            <text class="detail-dish-name">{{selectedDish.name}}</text>
+            <view class="detail-hot-tag tag-{{selectedDish.hotColor}}" wx:if="{{selectedDish.hotTag}}">
+              {{selectedDish.hotTag}}
+            </view>
+          </view>
+          <view class="detail-price-row">
+            <text class="detail-price">¥{{selectedDish.price}}</text>
+            <text class="detail-energy" wx:if="{{selectedDish.energy}}">{{selectedDish.energy}}kcal</text>
+            <text class="detail-sales" wx:if="{{selectedDish.salesCount.month}}">月售 {{selectedDish.salesCount.month}}</text>
+          </view>
+          <view class="detail-desc">
+            <text>{{selectedDish.description}}</text>
+          </view>
+          <view class="detail-remark" wx:if="{{selectedDish.remark}}">
+            <text class="detail-remark-label">备注：</text>
+            <text class="detail-remark-text">{{selectedDish.remark}}</text>
+          </view>
+        </view>
+
+        <!-- Ingredients -->
+        <view class="detail-section" wx:if="{{selectedDish.ingredients.length > 0}}">
+          <view class="detail-section-title">主要食材</view>
+          <view class="detail-ingredients">
+            <text class="ingredient-tag" wx:for="{{selectedDish.ingredients}}" wx:key="*this">{{item}}</text>
+          </view>
+        </view>
+
+        <!-- Allergen warnings -->
+        <view class="detail-section" wx:if="{{selectedDish.allergens.length > 0}}">
+          <view class="detail-section-title allergen-title">过敏原提示</view>
+          <view class="detail-allergens">
+            <text class="allergen-tag" wx:for="{{selectedDish.allergens}}" wx:key="*this">{{item}}</text>
+          </view>
+        </view>
+
+        <!-- Reviews -->
+        <view class="detail-section" wx:if="{{selectedDishReviews.length > 0}}">
+          <view class="detail-section-title">用户评价</view>
+          <view class="detail-reviews">
+            <view class="review-item" wx:for="{{selectedDishReviews}}" wx:key="id">
+              <view class="review-header">
+                <text class="review-user">{{item.userName}}</text>
+                <view class="review-stars">
+                  <text class="star star-active" wx:for="{{item.rating}}" wx:key="*this" wx:for-item="s">★</text>
+                  <text class="star star-inactive" wx:for="{{5 - item.rating}}" wx:key="*this" wx:for-item="s">★</text>
+                </view>
+              </view>
+              <text class="review-content">{{item.content}}</text>
+              <view class="review-tags" wx:if="{{item.tags.length > 0}}">
+                <text class="review-tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="rtag">{{rtag}}</text>
+              </view>
+            </view>
+          </view>
+          <view class="review-more" bindtap="closeDishDetail">
+            <text class="review-more-text">查看更多</text>
+          </view>
+        </view>
+
+        <!-- Bottom spacer -->
+        <view style="height: 160rpx;"></view>
+      </scroll-view>
+
+      <!-- Bottom action bar -->
+      <view class="detail-action-bar">
+        <view
+          class="detail-fav-btn {{favorites.indexOf(selectedDish.id) > -1 ? 'fav-active' : ''}}"
+          data-id="{{selectedDish.id}}"
+          bindtap="onFavoriteTap"
+        >
+          <text class="fav-icon">{{favorites.indexOf(selectedDish.id) > -1 ? '♥' : '♡'}}</text>
+          <text class="fav-text">{{favorites.indexOf(selectedDish.id) > -1 ? '已收藏' : '收藏'}}</text>
+        </view>
+        <view class="detail-cart-controls">
+          <view
+            class="qty-btn qty-btn-minus detail-qty-btn"
+            wx:if="{{selectedDishQuantity > 0}}"
+            bindtap="onDetailMinusFromCart"
+          >−</view>
+          <text class="qty-num detail-qty-num" wx:if="{{selectedDishQuantity > 0}}">{{selectedDishQuantity}}</text>
+          <view class="detail-add-btn" bindtap="onDetailAddToCart">
+            <text class="detail-add-btn-text">加入购物车</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ===== 5. Cart Bar Component (fixed bottom) ===== -->
+  <cart-bar
+    cartItems="{{cartItems}}"
+    cartTotal="{{cartTotal}}"
+    cartCount="{{cartCount}}"
+    bind:add="onCartAdd"
+    bind:minus="onCartMinus"
+    bind:clear="onCartClear"
+  />
+
+</view>

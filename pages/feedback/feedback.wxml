@@ -1,0 +1,112 @@
+<!-- 意见反馈页面 -->
+<view class="feedback-page">
+  <!-- 目标选择 -->
+  <view class="target-section">
+    <text class="section-label">发送给</text>
+    <view class="target-buttons">
+      <view
+        class="target-btn {{target === 'staff' ? 'target-btn--active' : ''}}"
+        data-target="staff"
+        bindtap="onTargetChange"
+      >
+        发送给店员
+      </view>
+      <view
+        class="target-btn {{target === 'owner' ? 'target-btn--active' : ''}}"
+        data-target="owner"
+        bindtap="onTargetChange"
+      >
+        发送给老板
+      </view>
+    </view>
+  </view>
+
+  <!-- 反馈类型 -->
+  <view class="type-section">
+    <text class="section-label">反馈类型</text>
+    <view class="type-tags">
+      <view
+        wx:for="{{types}}"
+        wx:key="*this"
+        class="type-tag {{feedbackType === item ? 'type-tag--active' : ''}}"
+        data-type="{{item}}"
+        bindtap="onTypeSelect"
+      >
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 内容输入 -->
+  <view class="content-section">
+    <text class="section-label">反馈内容</text>
+    <textarea
+      class="content-textarea"
+      placeholder="请输入您的建议..."
+      value="{{content}}"
+      bindinput="onContentInput"
+      maxlength="500"
+      auto-height
+    />
+  </view>
+
+  <!-- 图片上传 -->
+  <view class="image-section">
+    <text class="section-label">上传图片（可选，最多3张）</text>
+    <view class="image-grid">
+      <view class="image-item" wx:for="{{images}}" wx:key="*this">
+        <image class="upload-image" src="{{item}}" mode="aspectFill" />
+        <view class="image-delete" data-index="{{index}}" catchtap="onDeleteImage">✕</view>
+      </view>
+      <view class="image-add" wx:if="{{images.length < 3}}" bindtap="onChooseImage">
+        <text class="image-add__icon">+</text>
+        <text class="image-add__text">添加图片</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button class="submit-btn" bindtap="onSubmit">提交反馈</button>
+  </view>
+
+  <!-- 分割线 -->
+  <view class="divider-line"></view>
+
+  <!-- 历史记录 -->
+  <view class="history-section">
+    <view class="history-header" bindtap="onToggleHistory">
+      <text class="history-title">我的反馈记录 ({{history.length}})</text>
+      <text class="history-arrow">{{showHistory ? '∨' : '>'}}</text>
+    </view>
+
+    <view class="history-list" wx:if="{{showHistory && history.length > 0}}">
+      <view class="history-item" wx:for="{{history}}" wx:key="id">
+        <!-- 头部信息 -->
+        <view class="history-item__top">
+          <view class="history-type-tag">{{item.type}}</view>
+          <text class="history-target">给{{item.targetLabel}}</text>
+          <view class="status-badge status-badge--{{item.statusClass}}">
+            {{item.statusLabel}}
+          </view>
+        </view>
+
+        <!-- 内容 -->
+        <text class="history-content">{{item.content}}</text>
+
+        <!-- 回复 -->
+        <view class="reply-section" wx:if="{{item.reply}}">
+          <text class="reply-label">回复：</text>
+          <text class="reply-text">{{item.reply}}</text>
+        </view>
+
+        <!-- 时间 -->
+        <text class="history-time">{{item.timeDisplay}}</text>
+      </view>
+    </view>
+
+    <view class="empty-history" wx:if="{{showHistory && history.length === 0}}">
+      <text class="empty-history-text">暂无反馈记录</text>
+    </view>
+  </view>
+</view>

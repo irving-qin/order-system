@@ -1,0 +1,53 @@
+<view class="order-card" bindtap="onTap">
+  <!-- 顶部：店铺名称 + 订单状态 -->
+  <view class="order-card__header">
+    <view class="order-card__store">
+      <text class="order-card__store-name">{{order.storeName}}</text>
+      <text class="order-card__arrow">></text>
+    </view>
+    <view
+      class="order-card__status-tag"
+      style="color: {{statusColorMap[order.status] || '#999999'}}; background-color: {{statusColorMap[order.status] ? statusColorMap[order.status] + '15' : '#99999915'}}; border: 1rpx solid {{statusColorMap[order.status] || '#999999'}};"
+    >
+      <text class="order-card__status-text">{{order.statusText}}</text>
+    </view>
+  </view>
+
+  <!-- 摘要行：菜品概要 -->
+  <view class="order-card__summary-row">
+    <text class="order-card__items-text">{{order.itemsSummary || ('共' + (order.totalCount || order.items.length) + '件商品')}}</text>
+  </view>
+
+  <!-- 底部：总金额 + 下单时间 + 操作按钮 -->
+  <view class="order-card__footer">
+    <view class="order-card__info">
+      <text class="order-card__total">
+        实付 <text class="order-card__amount">¥{{order.totalAmount}}</text>
+      </text>
+      <text class="order-card__time">{{order.orderTime}}</text>
+    </view>
+
+    <view class="order-card__actions">
+      <!-- 待支付：去支付按钮 -->
+      <view
+        class="order-card__action-btn order-card__pay-btn"
+        wx:if="{{order.status === 'unpaid'}}"
+        catchtap="onContinuePay"
+      >去支付</view>
+
+      <!-- 已完成：再来一单 -->
+      <view
+        class="order-card__action-btn order-card__reorder-btn"
+        wx:if="{{order.status === 'completed'}}"
+        catchtap="onReorder"
+      >再来一单</view>
+
+      <!-- 删除按钮（已完成 / 待支付 / 已取消） -->
+      <view
+        class="order-card__action-btn order-card__delete-btn"
+        wx:if="{{order.status === 'completed' || order.status === 'unpaid'}}"
+        catchtap="onDelete"
+      >删除</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,298 @@
+<!-- 订单详情页 -->
+<view class="page" wx:if="{{order}}">
+
+  <!-- 1. 状态横幅 -->
+  <view
+    class="status-banner"
+    style="background-color: {{order.statusColor}};"
+  >
+    <text class="status-banner__text">{{order.statusText}}</text>
+    <text class="status-banner__sub" wx:if="{{order.status === 'unpaid'}}">请尽快完成支付</text>
+    <text class="status-banner__sub" wx:elif="{{order.status === 'cooking'}}">正在为您精心制作中...</text>
+    <text class="status-banner__sub" wx:elif="{{order.status === 'delivering'}}">骑手正在配送中...</text>
+    <text class="status-banner__sub" wx:elif="{{order.status === 'pending'}}">商家即将确认您的订单</text>
+    <text class="status-banner__sub" wx:elif="{{order.status === 'accepted'}}">商家已接单，请耐心等待</text>
+    <text class="status-banner__sub" wx:elif="{{order.status === 'served'}}">菜品已上齐，请慢用</text>
+    <text class="status-banner__sub" wx:elif="{{order.status === 'completed'}}">感谢您的光临</text>
+  </view>
+
+  <!-- 2. 订单信息卡片 -->
+  <view class="section-card">
+    <view class="info-row">
+      <text class="info-label">订单号</text>
+      <view class="info-value-wrap">
+        <text class="info-value">{{order.orderNo || order.id}}</text>
+        <view class="copy-btn" bindtap="onCopyOrderNo">
+          <text class="copy-btn__text">复制</text>
+        </view>
+      </view>
+    </view>
+    <view class="info-row" wx:if="{{order.storeName}}">
+      <text class="info-label">门店</text>
+      <text class="info-value">{{order.storeName}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">下单时间</text>
+      <text class="info-value">{{order.createTime || order.orderTime}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">就餐方式</text>
+      <text class="info-value">{{order.type === 'takeout' ? '外卖' : '堂食'}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.type !== 'takeout' && order.tableNo}}">
+      <text class="info-label">桌号</text>
+      <text class="info-value">{{order.tableNo}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.type === 'takeout' && order.address}}">
+      <text class="info-label">地址</text>
+      <text class="info-value info-value--address">{{order.address.name ? (order.address.name + ' ' + order.address.phone + ' ' + order.address.address) : order.address}}</text>
+    </view>
+  </view>
+
+  <!-- 3. 菜品明细卡片 -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">菜品明细</text>
+      <text class="section-count">共{{order.totalCount}}件</text>
+    </view>
+    <view class="item-list">
+      <view class="item-row" wx:for="{{order.items}}" wx:key="id">
+        <image
+          class="item-thumb"
+          src="{{item.thumbnail}}"
+          mode="aspectFill"
+        />
+        <view class="item-info">
+          <view class="item-name-wrap">
+            <text class="item-name">{{item.name}}</text>
+            <view class="pack-tag" wx:if="{{item.isPack}}">
+              <text class="pack-tag__text">打包</text>
+            </view>
+          </view>
+          <text class="item-spec" wx:if="{{item.spec}}">{{item.spec}}</text>
+        </view>
+        <view class="item-right">
+          <text class="item-qty">x{{item.quantity || 1}}</text>
+          <text class="item-price">¥{{item.price}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. 价格明细卡片 -->
+  <view class="section-card">
+    <view class="price-row">
+      <text class="price-label">菜品小计</text>
+      <text class="price-value">¥{{order.subtotalDisplay}}</text>
+    </view>
+    <view class="price-row" wx:if="{{order.packFee > 0}}">
+      <text class="price-label">打包费</text>
+      <text class="price-value">¥{{order.packFeeDisplay}}</text>
+    </view>
+    <view class="price-row" wx:if="{{order.deliveryFee > 0}}">
+      <text class="price-label">配送费</text>
+      <text class="price-value">¥{{order.deliveryFeeDisplay}}</text>
+    </view>
+    <view class="price-row" wx:if="{{order.pointsDiscount > 0}}">
+      <text class="price-label">积分抵扣</text>
+      <text class="price-value price-value--deduct">-¥{{order.pointsDiscountDisplay}}</text>
+    </view>
+    <view class="price-divider"></view>
+    <view class="price-row price-row--total">
+      <text class="price-label price-label--total">实付金额</text>
+      <text class="price-value price-value--total">¥{{order.totalAmountDisplay}}</text>
+    </view>
+  </view>
+
+  <!-- 4b. 支付信息卡片 -->
+  <view class="section-card" wx:if="{{order.payStatus === 'paid' && order.paymentMethod}}">
+    <view class="section-header">
+      <text class="section-title">支付信息</text>
+    </view>
+    <view class="info-row" wx:if="{{order.payTime}}">
+      <text class="info-label">支付时间</text>
+      <text class="info-value">{{order.payTime}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">支付方式</text>
+      <text class="info-value">{{order.paymentMethod === 'combined' ? '组合支付' : (order.paymentMethod === 'balance' ? '余额支付' : '微信支付')}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.balancePaid > 0}}">
+      <text class="info-label">余额支付</text>
+      <text class="info-value">¥{{order.balancePaid}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.wechatPaid > 0}}">
+      <text class="info-label">微信支付</text>
+      <text class="info-value">¥{{order.wechatPaid}}</text>
+    </view>
+  </view>
+
+  <!-- 5. 订单备注卡片 -->
+  <view class="section-card" wx:if="{{(order.notes && order.notes.length > 0) || canAddNote}}">
+    <view class="section-header">
+      <text class="section-title">订单备注</text>
+    </view>
+
+    <!-- 已有备注列表 -->
+    <view class="note-list" wx:if="{{order.notes && order.notes.length > 0}}">
+      <view class="note-item" wx:for="{{order.notes}}" wx:key="createTime">
+        <text class="note-time">{{item.createTime}}</text>
+        <text class="note-content">{{item.content}}</text>
+      </view>
+    </view>
+
+    <!-- 追加备注按钮 -->
+    <view class="add-note-btn" wx:if="{{canAddNote && !showNoteInput}}" bindtap="onAddNote">
+      <text class="add-note-btn__text">+ 追加备注</text>
+    </view>
+
+    <!-- 备注输入区域 -->
+    <view class="note-input-area" wx:if="{{showNoteInput}}">
+      <textarea
+        class="note-textarea"
+        placeholder="请输入备注内容"
+        value="{{newNote}}"
+        bindinput="onNoteInput"
+        maxlength="200"
+        auto-height
+      />
+      <view class="note-submit-wrap">
+        <view class="note-submit-btn" bindtap="onSubmitNote">
+          <text class="note-submit-btn__text">提交</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 6. 评价卡片 -->
+  <view class="section-card" wx:if="{{order.review || canReview}}">
+    <view class="section-header">
+      <text class="section-title">订单评价</text>
+    </view>
+
+    <!-- 已有评价展示 -->
+    <view class="review-display" wx:if="{{order.review}}">
+      <view class="review-stars">
+        <text
+          wx:for="{{[1,2,3,4,5]}}"
+          wx:key="*this"
+          class="review-star {{item <= order.review.rating ? 'review-star--active' : 'review-star--inactive'}}"
+        >★</text>
+      </view>
+      <view class="review-tags-display" wx:if="{{order.review.tags && order.review.tags.length > 0}}">
+        <text
+          class="review-tag-chip"
+          wx:for="{{order.review.tags}}"
+          wx:key="*this"
+        >{{item}}</text>
+      </view>
+      <text class="review-content-text" wx:if="{{order.review.content}}">{{order.review.content}}</text>
+      <text class="review-time">{{order.review.createTime}}</text>
+    </view>
+
+    <!-- 去评价按钮 -->
+    <view class="review-action" wx:if="{{canReview && !showReviewPanel}}">
+      <view class="review-go-btn" bindtap="onShowReview">
+        <text class="review-go-btn__text">去评价</text>
+      </view>
+    </view>
+
+    <!-- 评价面板 -->
+    <view class="review-panel" wx:if="{{showReviewPanel}}">
+      <!-- 星级选择 -->
+      <view class="review-panel__stars">
+        <text class="review-panel__stars-label">评分：</text>
+        <view class="review-panel__star-row">
+          <text
+            wx:for="{{[1,2,3,4,5]}}"
+            wx:key="*this"
+            class="review-panel__star {{item <= reviewRating ? 'review-panel__star--active' : 'review-panel__star--inactive'}}"
+            data-star="{{item}}"
+            bindtap="onStarTap"
+          >★</text>
+        </view>
+      </view>
+
+      <!-- 标签选择 -->
+      <view class="review-panel__tags">
+        <view
+          class="review-panel__tag {{selectedReviewTags.indexOf(item) > -1 ? 'review-panel__tag--active' : 'review-panel__tag--inactive'}}"
+          wx:for="{{reviewTags}}"
+          wx:key="*this"
+          data-tag="{{item}}"
+          bindtap="onToggleReviewTag"
+        >
+          <text class="review-panel__tag-text">{{item}}</text>
+        </view>
+      </view>
+
+      <!-- 文字评价 -->
+      <textarea
+        class="review-panel__textarea"
+        placeholder="分享您的用餐体验..."
+        value="{{reviewContent}}"
+        bindinput="onReviewInput"
+        maxlength="500"
+      />
+
+      <!-- 提交按钮 -->
+      <view class="review-panel__submit" bindtap="onSubmitReview">
+        <text class="review-panel__submit-text">提交评价</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 7. 退款信息卡片 -->
+  <view class="section-card" wx:if="{{order.refund}}">
+    <view class="section-header">
+      <text class="section-title">退款信息</text>
+    </view>
+
+    <view class="refund-info">
+      <view class="info-row" wx:if="{{order.refund.status}}">
+        <text class="info-label">退款状态</text>
+        <text class="info-value" style="color: #ff4d4f;">{{order.refund.status}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.refund.amount}}">
+        <text class="info-label">退款金额</text>
+        <text class="info-value" style="color: #ff4d4f;">¥{{order.refund.amount}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.refund.reason}}">
+        <text class="info-label">退款原因</text>
+        <text class="info-value">{{order.refund.reason}}</text>
+      </view>
+      <view class="info-row" wx:if="{{order.refund.createTime}}">
+        <text class="info-label">申请时间</text>
+        <text class="info-value">{{order.refund.createTime}}</text>
+      </view>
+
+      <!-- 退款菜品 -->
+      <view class="refund-items" wx:if="{{order.refund.items && order.refund.items.length > 0}}">
+        <text class="refund-items__title">退款菜品：</text>
+        <view class="refund-item" wx:for="{{order.refund.items}}" wx:key="id">
+          <text class="refund-item__name">{{item.name}}</text>
+          <text class="refund-item__qty">x{{item.quantity || 1}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 8. 操作按钮区 -->
+  <view class="action-bar" wx:if="{{canContinuePay || canDelete}}">
+    <view class="action-btn action-btn--pay" wx:if="{{canContinuePay}}" bindtap="onContinuePay">
+      <text class="action-btn__text">继续支付</text>
+    </view>
+    <view class="action-btn action-btn--delete" wx:if="{{canDelete}}" bindtap="onDeleteOrder">
+      <text class="action-btn__text action-btn__text--delete">删除订单</text>
+    </view>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view class="page-bottom-safe"></view>
+</view>
+
+<!-- 加载中 / 不存在 -->
+<view class="empty-state" wx:if="{{!order}}">
+  <text class="empty-icon">📋</text>
+  <text class="empty-text">订单加载中...</text>
+</view>

@@ -1,0 +1,61 @@
+<!-- 顶部搜索栏 -->
+<view class="search-bar">
+  <view class="search-input-wrap">
+    <image class="search-icon" src="/images/tab-menu.png" mode="aspectFit" />
+    <input
+      class="search-input"
+      placeholder="搜索订单号或菜品名称"
+      placeholder-style="color:#bbbbbb"
+      value="{{searchKeyword}}"
+      bindinput="onSearchInput"
+      confirm-type="search"
+    />
+    <view class="search-clear" wx:if="{{searchKeyword}}" bindtap="onClearSearch">
+      <text class="search-clear-icon">×</text>
+    </view>
+  </view>
+</view>
+
+<!-- 状态标签栏 -->
+<view class="tab-bar">
+  <scroll-view class="tab-scroll" scroll-x enable-flex>
+    <view
+      class="tab-item {{currentTab === item.key ? 'tab-item--active' : ''}}"
+      wx:for="{{statusTabs}}"
+      wx:key="key"
+      data-key="{{item.key}}"
+      bindtap="onTabChange"
+    >
+      <text class="tab-label">{{item.label}}</text>
+      <view class="tab-underline" wx:if="{{currentTab === item.key}}"></view>
+    </view>
+  </scroll-view>
+</view>
+
+<!-- 订单列表 -->
+<scroll-view
+  class="order-list-scroll"
+  scroll-y
+  enhanced
+  show-scrollbar="{{false}}"
+>
+  <view wx:if="{{filteredOrders.length > 0}}" class="order-list">
+    <order-card
+      wx:for="{{filteredOrders}}"
+      wx:key="id"
+      order="{{item}}"
+      bind:reorder="onReorder"
+      bind:delete="onDeleteOrder"
+      bind:continuepay="onContinuePay"
+    />
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{filteredOrders.length === 0}}" class="empty-state">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无订单</text>
+  </view>
+
+  <!-- 底部安全区 -->
+  <view class="list-bottom-safe"></view>
+</scroll-view>

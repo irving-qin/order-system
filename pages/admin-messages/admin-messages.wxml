@@ -1,0 +1,119 @@
+<!-- 标签栏 -->
+<view class="tab-bar">
+  <view
+    class="tab-item {{currentTab === 'staff' ? 'tab-item--active' : ''}}"
+    data-tab="staff"
+    bindtap="onTabChange"
+  >
+    <text class="tab-label">发给店员</text>
+    <view class="tab-underline" wx:if="{{currentTab === 'staff'}}"></view>
+  </view>
+  <view
+    wx:if="{{role === 'owner'}}"
+    class="tab-item {{currentTab === 'owner' ? 'tab-item--active' : ''}}"
+    data-tab="owner"
+    bindtap="onTabChange"
+  >
+    <text class="tab-label">发给老板</text>
+    <view class="tab-underline" wx:if="{{currentTab === 'owner'}}"></view>
+  </view>
+</view>
+
+<!-- 消息列表 -->
+<scroll-view class="message-scroll" scroll-y enhanced show-scrollbar="{{false}}">
+  <view wx:if="{{filteredMessages.length > 0}}" class="message-list">
+    <view
+      class="message-card card {{item.isUnread ? 'message-unread' : ''}}"
+      wx:for="{{filteredMessages}}"
+      wx:key="id"
+    >
+      <!-- 消息头部 -->
+      <view class="message-header">
+        <view class="message-user-row">
+          <text class="message-username">{{item.userName}}</text>
+          <text class="message-type-tag">{{item.type}}</text>
+        </view>
+        <view class="message-status-row">
+          <text class="message-time">{{item.displayTime}}</text>
+          <text
+            class="message-status-badge status-badge-{{item.status}}"
+          >{{item.status === 'submitted' ? '未读' : item.status === 'read' ? '已读' : item.status === 'replied' ? '已回复' : item.status === 'pending' ? '待处理' : item.status}}</text>
+        </view>
+      </view>
+
+      <!-- 消息内容 -->
+      <view class="message-content">
+        <text>{{item.content}}</text>
+      </view>
+
+      <!-- 图片附件 -->
+      <view class="message-images" wx:if="{{item.images && item.images.length > 0}}">
+        <image
+          class="message-image"
+          wx:for="{{item.images}}"
+          wx:for-item="img"
+          wx:key="*this"
+          src="{{img}}"
+          mode="aspectFill"
+        />
+      </view>
+
+      <!-- 已有回复 -->
+      <view class="message-reply-section" wx:if="{{item.reply}}">
+        <view class="reply-header">
+          <text class="reply-label">管理员回复</text>
+          <text class="reply-time">{{item.displayReplyTime}}</text>
+        </view>
+        <text class="reply-content">{{item.reply}}</text>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="message-actions">
+        <view
+          wx:if="{{item.status === 'submitted' || item.status === 'pending'}}"
+          class="btn-msg-action btn-mark-read"
+          data-id="{{item.id}}"
+          bindtap="onMarkRead"
+        >标记已读</view>
+        <view
+          wx:if="{{!item.reply}}"
+          class="btn-msg-action btn-reply"
+          data-id="{{item.id}}"
+          bindtap="onReply"
+        >回复</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{filteredMessages.length === 0}}" class="empty-state">
+    <text class="empty-text">暂无消息</text>
+  </view>
+
+  <view class="list-bottom-safe"></view>
+</scroll-view>
+
+<!-- 回复面板 -->
+<view class="mask" wx:if="{{showReply}}" bindtap="onReplyCancel">
+  <view class="reply-panel" catchtap="">
+    <view class="reply-panel-header">
+      <text class="reply-panel-title">回复消息</text>
+      <text class="reply-panel-user">来自：{{replyingMessage.userName}}</text>
+    </view>
+    <view class="reply-panel-original">
+      <text class="reply-panel-original-text">{{replyingMessage.content}}</text>
+    </view>
+    <textarea
+      class="reply-panel-textarea"
+      value="{{replyContent}}"
+      bindinput="onReplyInput"
+      placeholder="请输入回复内容..."
+      maxlength="500"
+      auto-height
+    />
+    <view class="reply-panel-actions">
+      <view class="btn-reply-cancel" bindtap="onReplyCancel">取消</view>
+      <view class="btn-reply-submit" bindtap="onSubmitReply">发送回复</view>
+    </view>
+  </view>
+</view>

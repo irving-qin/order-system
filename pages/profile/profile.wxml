@@ -1,0 +1,414 @@
+<!-- 用户中心页面 -->
+<view class="profile-page">
+  <!-- 用户卡片 -->
+  <view class="user-card">
+    <view class="user-card__content" bindtap="{{isLoggedIn ? '' : 'onLogin'}}">
+      <view class="avatar-wrap" bindtap="{{isLoggedIn ? 'onChangeAvatar' : ''}}">
+        <image
+          class="user-card__avatar"
+          src="{{userInfo.avatar || '/images/avatars/default.png'}}"
+          mode="aspectFill"
+        />
+        <view class="avatar-edit-icon" wx:if="{{isLoggedIn}}">
+          <text class="avatar-edit-icon__text">编辑</text>
+        </view>
+      </view>
+      <view class="user-card__info">
+        <view class="user-card__name-row">
+          <text class="user-card__name">{{isLoggedIn ? (userInfo.nickname || userInfo.name || '用户') : '点击登录'}}</text>
+          <view wx:if="{{isLoggedIn}}" class="nickname-edit-btn" catchtap="onShowNicknameEdit">
+            <text class="nickname-edit-btn__icon">✎</text>
+          </view>
+          <view wx:if="{{isLoggedIn && role === 'staff'}}" class="role-badge role-badge--staff">员工</view>
+          <view wx:if="{{isLoggedIn && role === 'owner'}}" class="role-badge role-badge--owner">老板</view>
+        </view>
+        <text class="user-card__sub" wx:if="{{!isLoggedIn}}">登录后享更多优惠</text>
+        <text class="user-card__sub" wx:if="{{isLoggedIn && userInfo.phone}}">{{userInfo.phone}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="cell-group" wx:if="{{isLoggedIn}}">
+    <!-- 手机号 -->
+    <view class="cell-item" bindtap="onShowPhoneEdit">
+      <view class="cell-item__left">
+        <text class="cell-item__icon">📱</text>
+        <text class="cell-item__label">手机号</text>
+      </view>
+      <view class="cell-item__right">
+        <text class="cell-item__value" wx:if="{{userInfo.phone}}">{{userInfo.phone}}</text>
+        <text class="cell-item__hint" wx:else>未绑定</text>
+        <text class="cell-item__arrow">></text>
+      </view>
+    </view>
+
+    <!-- 生日（未设置，未确认） -->
+    <view class="cell-item" wx:if="{{!birthdaySet && !showBirthdayPicker}}" bindtap="onBirthdaySet">
+      <view class="cell-item__left">
+        <text class="cell-item__icon">🎂</text>
+        <text class="cell-item__label">生日</text>
+      </view>
+      <view class="cell-item__right">
+        <text class="cell-item__hint">绑定生日享优惠</text>
+        <text class="cell-item__arrow">></text>
+      </view>
+    </view>
+    <!-- 生日选择器（确认后显示，点击打开原生日期选择器） -->
+    <picker
+      wx:if="{{!birthdaySet && showBirthdayPicker}}"
+      mode="date"
+      start="1950-01-01"
+      end="2010-12-31"
+      bindchange="onBirthdayChange"
+    >
+      <view class="cell-item">
+        <view class="cell-item__left">
+          <text class="cell-item__icon">🎂</text>
+          <text class="cell-item__label">生日</text>
+        </view>
+        <view class="cell-item__right">
+          <text class="cell-item__hint">点击选择日期</text>
+          <text class="cell-item__arrow">></text>
+        </view>
+      </view>
+    </picker>
+    <!-- 生日（已设置） -->
+    <view class="cell-item" wx:if="{{birthdaySet}}">
+      <view class="cell-item__left">
+        <text class="cell-item__icon">🎂</text>
+        <text class="cell-item__label">生日</text>
+      </view>
+      <view class="cell-item__right">
+        <text class="cell-item__value">{{birthday}}</text>
+      </view>
+    </view>
+
+    <!-- 我的积分 -->
+    <view class="cell-item" bindtap="navigateTo" data-url="/pages/points/points">
+      <view class="cell-item__left">
+        <text class="cell-item__icon">💰</text>
+        <text class="cell-item__label">我的积分</text>
+      </view>
+      <view class="cell-item__right">
+        <text class="cell-item__value text-primary">{{points}}</text>
+        <text class="cell-item__arrow">></text>
+      </view>
+    </view>
+
+    <!-- 我的收藏 -->
+    <view class="cell-item" bindtap="navigateTo" data-url="/pages/favorites/favorites">
+      <view class="cell-item__left">
+        <text class="cell-item__icon">❤</text>
+        <text class="cell-item__label">我的收藏</text>
+      </view>
+      <view class="cell-item__right">
+        <text class="cell-item__arrow">></text>
+      </view>
+    </view>
+
+    <!-- 我的地址 -->
+    <view class="cell-item" bindtap="navigateTo" data-url="/pages/address/address">
+      <view class="cell-item__left">
+        <text class="cell-item__icon">📍</text>
+        <text class="cell-item__label">我的地址</text>
+      </view>
+      <view class="cell-item__right">
+        <text class="cell-item__arrow">></text>
+      </view>
+    </view>
+
+    <!-- 消费总结 -->
+    <view class="cell-item" bindtap="navigateTo" data-url="/pages/spend-summary/spend-summary">
+      <view class="cell-item__left">
+        <text class="cell-item__icon">📊</text>
+        <text class="cell-item__label">消费总结</text>
+      </view>
+      <view class="cell-item__right">
+        <text class="cell-item__arrow">></text>
+      </view>
+    </view>
+
+    <!-- 口味偏好 -->
+    <view class="cell-item" bindtap="onPreferencesTap">
+      <view class="cell-item__left">
+        <text class="cell-item__icon">🌶</text>
+        <text class="cell-item__label">口味偏好</text>
+      </view>
+      <view class="cell-item__right">
+        <text class="cell-item__arrow">{{showPreferences ? '∨' : '>'}}</text>
+      </view>
+    </view>
+
+    <!-- 口味偏好展开区域 -->
+    <view class="preferences-section" wx:if="{{showPreferences}}">
+      <!-- 辣度 -->
+      <view class="pref-row">
+        <text class="pref-label">辣度</text>
+        <picker range="{{spicyOptions}}" bindchange="onSpicyChange">
+          <view class="pref-picker">
+            <text>{{preferences.spicy}}</text>
+            <text class="pref-picker__arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+      <!-- 甜度 -->
+      <view class="pref-row">
+        <text class="pref-label">甜度</text>
+        <picker range="{{sweetOptions}}" bindchange="onSweetChange">
+          <view class="pref-picker">
+            <text>{{preferences.sweet}}</text>
+            <text class="pref-picker__arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+      <!-- 油量 -->
+      <view class="pref-row">
+        <text class="pref-label">油量</text>
+        <picker range="{{oilyOptions}}" bindchange="onOilyChange">
+          <view class="pref-picker">
+            <text>{{preferences.oily}}</text>
+            <text class="pref-picker__arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+      <!-- 默认用餐方式 -->
+      <view class="pref-row">
+        <text class="pref-label">默认用餐</text>
+        <picker range="{{dineTypeOptions}}" bindchange="onDefaultDineChange">
+          <view class="pref-picker">
+            <text>{{preferences.defaultDineType === 'dine_in' ? '堂食' : '外卖'}}</text>
+            <text class="pref-picker__arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+      <!-- 过敏原 -->
+      <view class="pref-row pref-row--allergens">
+        <text class="pref-label">过敏原</text>
+        <view class="allergen-tags">
+          <view
+            wx:for="{{allergenOptions}}"
+            wx:key="*this"
+            class="allergen-tag {{preferences.allergens.indexOf(item) > -1 ? 'allergen-tag--active' : ''}}"
+            data-allergen="{{item}}"
+            bindtap="onAllergenToggle"
+          >
+            {{item}}
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 意见反馈 -->
+    <view class="cell-item" bindtap="navigateTo" data-url="/pages/feedback/feedback">
+      <view class="cell-item__left">
+        <text class="cell-item__icon">📝</text>
+        <text class="cell-item__label">意见反馈</text>
+      </view>
+      <view class="cell-item__right">
+        <text class="cell-item__arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 分割线 -->
+  <view class="section-divider" wx:if="{{isLoggedIn}}"></view>
+
+  <!-- 管理/员工登录区域 -->
+  <view class="cell-group">
+    <!-- 管理后台 (staff/owner) -->
+    <view
+      wx:if="{{isLoggedIn && (role === 'staff' || role === 'owner')}}"
+      class="cell-item cell-item--admin"
+      bindtap="navigateTo"
+      data-url="/pages/admin/admin"
+    >
+      <view class="cell-item__left">
+        <text class="cell-item__icon">⚙</text>
+        <text class="cell-item__label cell-item__label--admin">管理后台</text>
+      </view>
+      <view class="cell-item__right">
+        <text class="cell-item__arrow">></text>
+      </view>
+    </view>
+
+    <!-- 员工登录 (guest) -->
+    <view
+      wx:if="{{isLoggedIn && role === 'guest'}}"
+      class="cell-item"
+      bindtap="onStaffLogin"
+    >
+      <view class="cell-item__left">
+        <text class="cell-item__icon">👤</text>
+        <text class="cell-item__label">员工登录</text>
+      </view>
+      <view class="cell-item__right">
+        <text class="cell-item__arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录按钮 -->
+  <view class="logout-section" wx:if="{{isLoggedIn}}">
+    <button class="logout-btn" bindtap="onLogout">退出登录</button>
+  </view>
+
+  <!-- 未登录：内嵌登录界面 -->
+  <view class="login-inline" wx:if="{{!isLoggedIn}}">
+    <!-- Tab 切换 -->
+    <view class="login-tabs">
+      <view
+        class="login-tab {{loginType === 'wechat' ? 'login-tab--active' : ''}}"
+        data-type="wechat"
+        bindtap="onLoginTabChange"
+      >微信登录</view>
+      <view
+        class="login-tab {{loginType === 'phone' ? 'login-tab--active' : ''}}"
+        data-type="phone"
+        bindtap="onLoginTabChange"
+      >手机号登录</view>
+    </view>
+
+    <!-- 微信登录 -->
+    <view class="login-content" wx:if="{{loginType === 'wechat'}}">
+      <view class="wechat-section">
+        <view class="wechat-icon">
+          <text class="wechat-icon__text">微信</text>
+        </view>
+        <text class="wechat-desc">使用微信账号快速登录</text>
+        <button class="wechat-login-btn" bindtap="onWechatLogin">微信一键登录</button>
+      </view>
+    </view>
+
+    <!-- 手机号登录 -->
+    <view class="login-content" wx:if="{{loginType === 'phone'}}">
+      <view class="phone-section">
+        <view class="input-group">
+          <text class="input-label">手机号</text>
+          <input
+            class="input-field"
+            type="number"
+            maxlength="11"
+            placeholder="请输入手机号"
+            value="{{phone}}"
+            bindinput="onPhoneInput"
+          />
+        </view>
+        <view class="input-group">
+          <text class="input-label">验证码</text>
+          <view class="code-input-row">
+            <input
+              class="input-field input-field--code"
+              type="number"
+              maxlength="6"
+              placeholder="请输入验证码"
+              value="{{verifyCode}}"
+              bindinput="onCodeInput"
+            />
+            <view
+              class="send-code-btn {{countdown > 0 ? 'send-code-btn--disabled' : ''}}"
+              bindtap="onSendCode"
+            >{{countdown > 0 ? countdown + 's' : '获取验证码'}}</view>
+          </view>
+        </view>
+        <button class="phone-login-btn" bindtap="onPhoneLogin">登录</button>
+      </view>
+    </view>
+
+    <!-- 员工登录入口 -->
+    <view class="cell-group" style="margin-top: 40rpx;">
+      <view class="cell-item" bindtap="onStaffLogin">
+        <view class="cell-item__left">
+          <text class="cell-item__icon">👤</text>
+          <text class="cell-item__label">员工登录</text>
+        </view>
+        <view class="cell-item__right">
+          <text class="cell-item__arrow">></text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 底部协议 -->
+    <view class="agreement-text">
+      登录即表示同意<text class="agreement-link" bindtap="onShowAgreement">用户协议</text>
+    </view>
+  </view>
+
+  <!-- 用户协议弹窗 -->
+  <view class="agreement-mask" wx:if="{{showAgreement}}" bindtap="onCloseAgreement">
+    <view class="agreement-popup" catchtap="">
+      <text class="agreement-popup__title">用户协议</text>
+      <scroll-view class="agreement-popup__body" scroll-y>
+        <text class="agreement-popup__text">{{agreementText}}</text>
+      </scroll-view>
+      <view class="agreement-popup__close" bindtap="onCloseAgreement">
+        <text>关闭</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 手机号设置弹窗 -->
+  <view class="phone-mask" wx:if="{{showPhonePopup}}" bindtap="onCancelPhone">
+    <view class="phone-popup" catchtap="">
+      <text class="phone-popup__title">{{userInfo.phone ? '修改手机号' : '绑定手机号'}}</text>
+      <view class="phone-popup__form">
+        <view class="phone-popup__input-group">
+          <input
+            class="phone-popup__input"
+            type="number"
+            maxlength="11"
+            placeholder="请输入手机号"
+            value="{{editPhone}}"
+            bindinput="onEditPhoneInput"
+            focus="{{showPhonePopup}}"
+          />
+        </view>
+        <view class="phone-popup__code-row">
+          <input
+            class="phone-popup__input phone-popup__input--code"
+            type="number"
+            maxlength="6"
+            placeholder="请输入验证码"
+            value="{{editPhoneCode}}"
+            bindinput="onEditPhoneCodeInput"
+          />
+          <view
+            class="phone-popup__send-btn {{phoneCountdown > 0 ? 'phone-popup__send-btn--disabled' : ''}}"
+            bindtap="onEditPhoneSendCode"
+          >{{phoneCountdown > 0 ? phoneCountdown + 's' : '获取验证码'}}</view>
+        </view>
+      </view>
+      <view class="phone-popup__actions">
+        <view class="phone-popup__btn phone-popup__btn--cancel" bindtap="onCancelPhone">
+          <text>取消</text>
+        </view>
+        <view class="phone-popup__btn phone-popup__btn--confirm" bindtap="onConfirmPhone">
+          <text>确定</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 昵称修改弹窗 -->
+  <view class="nickname-mask" wx:if="{{showNicknamePopup}}" bindtap="onCancelNickname">
+    <view class="nickname-popup" catchtap="">
+      <text class="nickname-popup__title">修改昵称</text>
+      <input
+        class="nickname-popup__input"
+        value="{{editNickname}}"
+        bindinput="onNicknameInput"
+        maxlength="20"
+        placeholder="请输入新昵称"
+        focus="{{showNicknamePopup}}"
+      />
+      <view class="nickname-popup__actions">
+        <view class="nickname-popup__btn nickname-popup__btn--cancel" bindtap="onCancelNickname">
+          <text>取消</text>
+        </view>
+        <view class="nickname-popup__btn nickname-popup__btn--confirm" bindtap="onConfirmNickname">
+          <text>确定</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

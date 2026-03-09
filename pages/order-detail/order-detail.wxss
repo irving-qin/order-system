@@ -1,0 +1,590 @@
+/* 页面整体 */
+.page {
+  background-color: #f5f5f5;
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+/* =================== 1. 状态横幅 =================== */
+.status-banner {
+  height: 160rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-banner__text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.status-banner__sub {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.85);
+  margin-top: 8rpx;
+}
+
+/* =================== 通用卡片 =================== */
+.section-card {
+  background-color: #ffffff;
+  border-radius: 16rpx;
+  margin: 20rpx 24rpx;
+  padding: 28rpx 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.05);
+}
+
+.section-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.section-count {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* =================== 2. 订单信息 =================== */
+.info-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 12rpx 0;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #999999;
+  flex-shrink: 0;
+  width: 140rpx;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #333333;
+  text-align: right;
+  flex: 1;
+  word-break: break-all;
+}
+
+.info-value--address {
+  text-align: right;
+  line-height: 1.5;
+}
+
+.info-value-wrap {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+.copy-btn {
+  margin-left: 16rpx;
+  padding: 4rpx 16rpx;
+  border: 1rpx solid #E64340;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+
+.copy-btn__text {
+  font-size: 22rpx;
+  color: #E64340;
+}
+
+/* =================== 3. 菜品明细 =================== */
+.item-list {
+  margin-top: 8rpx;
+}
+
+.item-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f8f8f8;
+}
+
+.item-row:last-child {
+  border-bottom: none;
+}
+
+.item-thumb {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 10rpx;
+  flex-shrink: 0;
+  background-color: #f5f5f5;
+}
+
+.item-info {
+  flex: 1;
+  margin-left: 16rpx;
+  min-width: 0;
+}
+
+.item-name-wrap {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.item-name {
+  font-size: 28rpx;
+  color: #333333;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pack-tag {
+  margin-left: 10rpx;
+  padding: 2rpx 10rpx;
+  background-color: #fff3e0;
+  border-radius: 6rpx;
+  flex-shrink: 0;
+}
+
+.pack-tag__text {
+  font-size: 20rpx;
+  color: #ff8800;
+}
+
+.item-spec {
+  font-size: 22rpx;
+  color: #999999;
+  margin-top: 4rpx;
+}
+
+.item-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+
+.item-qty {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.item-price {
+  font-size: 26rpx;
+  color: #333333;
+  margin-top: 4rpx;
+}
+
+/* =================== 4. 价格明细 =================== */
+.price-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10rpx 0;
+}
+
+.price-label {
+  font-size: 26rpx;
+  color: #666666;
+}
+
+.price-value {
+  font-size: 26rpx;
+  color: #333333;
+}
+
+.price-value--deduct {
+  color: #52c41a;
+}
+
+.price-divider {
+  height: 1rpx;
+  background-color: #eeeeee;
+  margin: 16rpx 0;
+}
+
+.price-row--total {
+  padding: 12rpx 0 4rpx;
+}
+
+.price-label--total {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.price-value--total {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #E64340;
+}
+
+/* =================== 5. 订单备注 =================== */
+.note-list {
+  margin-bottom: 16rpx;
+}
+
+.note-item {
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #f8f8f8;
+}
+
+.note-item:last-child {
+  border-bottom: none;
+}
+
+.note-time {
+  font-size: 22rpx;
+  color: #bbbbbb;
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.note-content {
+  font-size: 26rpx;
+  color: #333333;
+  line-height: 1.5;
+}
+
+.add-note-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 0;
+  margin-top: 8rpx;
+}
+
+.add-note-btn__text {
+  font-size: 26rpx;
+  color: #E64340;
+}
+
+.note-input-area {
+  margin-top: 16rpx;
+  padding: 16rpx;
+  border: 1rpx solid #eeeeee;
+  border-radius: 12rpx;
+  background-color: #fafafa;
+}
+
+.note-textarea {
+  width: 100%;
+  min-height: 120rpx;
+  font-size: 26rpx;
+  color: #333333;
+  line-height: 1.6;
+  box-sizing: border-box;
+}
+
+.note-submit-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16rpx;
+}
+
+.note-submit-btn {
+  padding: 10rpx 32rpx;
+  background-color: #E64340;
+  border-radius: 24rpx;
+}
+
+.note-submit-btn__text {
+  font-size: 24rpx;
+  color: #ffffff;
+}
+
+/* =================== 6. 评价 =================== */
+
+/* 已有评价展示 */
+.review-display {
+  padding-top: 4rpx;
+}
+
+.review-stars {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.review-star {
+  font-size: 36rpx;
+  margin-right: 6rpx;
+}
+
+.review-star--active {
+  color: #FFD700;
+}
+
+.review-star--inactive {
+  color: #dddddd;
+}
+
+.review-tags-display {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin-bottom: 12rpx;
+}
+
+.review-tag-chip {
+  display: inline-block;
+  padding: 6rpx 16rpx;
+  background-color: rgba(230, 67, 64, 0.08);
+  color: #E64340;
+  border-radius: 8rpx;
+  font-size: 22rpx;
+  margin-right: 12rpx;
+  margin-bottom: 8rpx;
+}
+
+.review-content-text {
+  font-size: 26rpx;
+  color: #333333;
+  line-height: 1.6;
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.review-time {
+  font-size: 22rpx;
+  color: #bbbbbb;
+}
+
+/* 去评价按钮 */
+.review-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16rpx 0;
+}
+
+.review-go-btn {
+  padding: 14rpx 64rpx;
+  background-color: #E64340;
+  border-radius: 32rpx;
+}
+
+.review-go-btn__text {
+  font-size: 28rpx;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* 评价面板 */
+.review-panel {
+  margin-top: 16rpx;
+}
+
+.review-panel__stars {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.review-panel__stars-label {
+  font-size: 26rpx;
+  color: #666666;
+  margin-right: 12rpx;
+}
+
+.review-panel__star-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.review-panel__star {
+  font-size: 48rpx;
+  margin-right: 12rpx;
+  line-height: 1;
+}
+
+.review-panel__star--active {
+  color: #FFD700;
+}
+
+.review-panel__star--inactive {
+  color: #dddddd;
+}
+
+/* 标签选择 */
+.review-panel__tags {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin-bottom: 20rpx;
+}
+
+.review-panel__tag {
+  padding: 10rpx 24rpx;
+  border-radius: 24rpx;
+  margin-right: 16rpx;
+  margin-bottom: 12rpx;
+}
+
+.review-panel__tag--active {
+  background-color: rgba(230, 67, 64, 0.1);
+  border: 1rpx solid #E64340;
+}
+
+.review-panel__tag--active .review-panel__tag-text {
+  color: #E64340;
+}
+
+.review-panel__tag--inactive {
+  background-color: #f5f5f5;
+  border: 1rpx solid #eeeeee;
+}
+
+.review-panel__tag--inactive .review-panel__tag-text {
+  color: #999999;
+}
+
+.review-panel__tag-text {
+  font-size: 24rpx;
+}
+
+/* 评价文本域 */
+.review-panel__textarea {
+  width: 100%;
+  height: 160rpx;
+  padding: 16rpx;
+  font-size: 26rpx;
+  color: #333333;
+  line-height: 1.6;
+  border: 1rpx solid #eeeeee;
+  border-radius: 12rpx;
+  background-color: #fafafa;
+  box-sizing: border-box;
+  margin-bottom: 20rpx;
+}
+
+/* 提交评价按钮 */
+.review-panel__submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18rpx 0;
+  background-color: #E64340;
+  border-radius: 32rpx;
+}
+
+.review-panel__submit-text {
+  font-size: 28rpx;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* =================== 7. 退款信息 =================== */
+.refund-info {
+  padding-top: 4rpx;
+}
+
+.refund-items {
+  margin-top: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.refund-items__title {
+  font-size: 24rpx;
+  color: #999999;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.refund-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8rpx 0;
+}
+
+.refund-item__name {
+  font-size: 26rpx;
+  color: #333333;
+}
+
+.refund-item__qty {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+/* =================== 空状态 =================== */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 24rpx;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #999999;
+}
+
+/* =================== 8. 操作按钮区 =================== */
+.action-bar {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 24rpx;
+  margin: 20rpx 24rpx;
+}
+
+.action-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20rpx 0;
+  border-radius: 32rpx;
+}
+
+.action-btn--pay {
+  background-color: #07C160;
+}
+
+.action-btn--pay .action-btn__text {
+  color: #ffffff;
+  font-size: 28rpx;
+  font-weight: 500;
+}
+
+.action-btn--delete {
+  background-color: #ffffff;
+  border: 1rpx solid #ff4d4f;
+}
+
+.action-btn__text--delete {
+  color: #ff4d4f;
+  font-size: 28rpx;
+}
+
+/* 底部安全区 */
+.page-bottom-safe {
+  height: 60rpx;
+}

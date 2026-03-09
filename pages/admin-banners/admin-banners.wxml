@@ -1,0 +1,133 @@
+<!-- 门店筛选 -->
+<view class="filter-bar">
+  <picker mode="selector" range="{{storeNames}}" value="{{storePickerIndex}}" bindchange="onStoreFilter">
+    <view class="filter-picker">
+      <text class="filter-picker-text">{{storeNames[storePickerIndex]}}</text>
+      <text class="filter-arrow">&#x25BC;</text>
+    </view>
+  </picker>
+</view>
+
+<!-- 轮播图列表 -->
+<scroll-view class="banner-scroll" scroll-y enhanced show-scrollbar="{{false}}" wx:if="{{!showForm}}">
+  <view wx:if="{{filteredBanners.length > 0}}" class="banner-list">
+    <view class="banner-card card" wx:for="{{filteredBanners}}" wx:key="id">
+      <!-- 图片预览 -->
+      <image
+        class="banner-preview"
+        src="{{item.imageUrl}}"
+        mode="aspectFill"
+      />
+
+      <!-- 信息 -->
+      <view class="banner-info">
+        <view class="banner-info-row">
+          <text class="banner-store-name">{{item.storeName}}</text>
+          <text class="banner-sort">排序：{{item.sort}}</text>
+        </view>
+        <view class="banner-info-row">
+          <text class="banner-enabled {{item.enabled ? 'enabled-on' : 'enabled-off'}}">
+            {{item.enabled ? '已启用' : '已禁用'}}
+          </text>
+        </view>
+      </view>
+
+      <!-- 操作 -->
+      <view class="banner-actions">
+        <view class="banner-action-row">
+          <text class="banner-switch-label">启用</text>
+          <switch
+            checked="{{item.enabled}}"
+            color="#27AE60"
+            data-id="{{item.id}}"
+            bindchange="onToggleEnabled"
+          />
+        </view>
+        <view
+          class="btn-banner-delete"
+          data-id="{{item.id}}"
+          bindtap="onDelete"
+        >删除</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{filteredBanners.length === 0}}" class="empty-state">
+    <text class="empty-text">暂无轮播图</text>
+  </view>
+
+  <view class="list-bottom-safe"></view>
+</scroll-view>
+
+<!-- 浮动添加按钮 -->
+<view class="fab-add" wx:if="{{!showForm}}" bindtap="onAdd">
+  <text class="fab-icon">+</text>
+</view>
+
+<!-- 添加表单面板 -->
+<view class="mask" wx:if="{{showForm}}" bindtap="onFormCancel">
+  <view class="banner-form-panel" catchtap="">
+    <view class="form-header">
+      <text class="form-title">添加轮播图</text>
+    </view>
+
+    <!-- 门店选择 -->
+    <view class="form-field">
+      <text class="form-label">所属门店</text>
+      <picker mode="selector" range="{{stores}}" range-key="name" value="{{formStorePickerIndex}}" bindchange="onFormStorePick">
+        <view class="form-picker">
+          <text>{{stores[formStorePickerIndex].name || '请选择门店'}}</text>
+          <text class="form-arrow">&#x25BC;</text>
+        </view>
+      </picker>
+    </view>
+
+    <!-- 图片上传 -->
+    <view class="form-field">
+      <text class="form-label">轮播图片</text>
+      <view class="image-upload-area" bindtap="onChooseImage">
+        <image
+          wx:if="{{form.imageUrl}}"
+          class="upload-preview"
+          src="{{form.imageUrl}}"
+          mode="aspectFill"
+        />
+        <view wx:if="{{!form.imageUrl}}" class="upload-placeholder">
+          <text class="upload-icon">+</text>
+          <text class="upload-text">点击上传图片</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 排序 -->
+    <view class="form-field">
+      <text class="form-label">排序序号</text>
+      <input
+        class="form-input"
+        type="number"
+        value="{{form.sort}}"
+        bindinput="onSortChange"
+        placeholder="数字越小排越前"
+      />
+    </view>
+
+    <!-- 启用 -->
+    <view class="form-field">
+      <text class="form-label">启用状态</text>
+      <view class="form-switch-row">
+        <text class="form-switch-text">{{form.enabled ? '启用' : '禁用'}}</text>
+        <switch
+          checked="{{form.enabled}}"
+          color="#27AE60"
+          bindchange="onFormEnabledSwitch"
+        />
+      </view>
+    </view>
+
+    <view class="form-actions">
+      <view class="btn-form-cancel" bindtap="onFormCancel">取消</view>
+      <view class="btn-form-submit" bindtap="onFormSubmit">保存</view>
+    </view>
+  </view>
+</view>

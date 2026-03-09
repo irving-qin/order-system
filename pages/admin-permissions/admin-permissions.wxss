@@ -1,0 +1,83 @@
+/* 员工列表 */
+.staff-scroll {
+  height: 100vh;
+  background-color: #f5f5f5;
+}
+
+.staff-list {
+  padding-top: 8rpx;
+}
+
+.staff-card {
+  margin-bottom: 0;
+}
+
+/* 员工信息 */
+.staff-header {
+  margin-bottom: 20rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.staff-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.staff-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 4rpx;
+}
+
+.staff-no {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 权限列表 */
+.permission-list {
+  padding: 0;
+}
+
+.permission-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f8f8f8;
+}
+
+.permission-row:last-child {
+  border-bottom: none;
+}
+
+.permission-label {
+  font-size: 28rpx;
+  color: #333;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 0;
+  color: #999;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  margin-bottom: 12rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx;
+  color: #ccc;
+}
+
+.list-bottom-safe {
+  height: 120rpx;
+}

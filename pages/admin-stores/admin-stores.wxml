@@ -1,0 +1,120 @@
+<!-- 门店列表 -->
+<scroll-view class="store-scroll" scroll-y enhanced show-scrollbar="{{false}}" wx:if="{{!showForm}}">
+  <view wx:if="{{stores.length > 0}}" class="store-list">
+    <view class="store-card card" wx:for="{{stores}}" wx:key="id">
+      <!-- 门店信息 -->
+      <view class="store-header">
+        <view class="store-name-row">
+          <text class="store-name">{{item.name}}</text>
+          <text class="store-status store-{{item.status}}">{{item.statusText}}</text>
+        </view>
+      </view>
+
+      <view class="store-detail-row">
+        <text class="store-detail-label">地址：</text>
+        <text class="store-detail-value">{{item.address}}</text>
+      </view>
+      <view class="store-detail-row">
+        <text class="store-detail-label">电话：</text>
+        <text class="store-detail-value">{{item.phone}}</text>
+      </view>
+      <view class="store-detail-row">
+        <text class="store-detail-label">营业时间：</text>
+        <text class="store-detail-value">{{item.businessHours}}</text>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="store-actions">
+        <view class="btn-store-edit" data-id="{{item.id}}" bindtap="onEdit">编辑</view>
+        <view
+          class="btn-store-toggle {{item.status === 'open' ? 'btn-close' : 'btn-open'}}"
+          data-id="{{item.id}}"
+          bindtap="onToggleStatus"
+        >{{item.status === 'open' ? '设为休息' : '开始营业'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{stores.length === 0}}" class="empty-state">
+    <text class="empty-text">暂无门店</text>
+  </view>
+
+  <view class="list-bottom-safe"></view>
+</scroll-view>
+
+<!-- 浮动添加按钮 -->
+<view class="fab-add" wx:if="{{!showForm}}" bindtap="onAdd">
+  <text class="fab-icon">+</text>
+</view>
+
+<!-- 编辑表单 -->
+<view class="mask" wx:if="{{showForm}}" bindtap="onFormCancel">
+  <view class="store-form-panel" catchtap="">
+    <view class="form-header">
+      <text class="form-title">{{editingStore ? '编辑门店' : '新增门店'}}</text>
+    </view>
+
+    <view class="form-field">
+      <text class="form-label">门店名称</text>
+      <input
+        class="form-input"
+        value="{{form.name}}"
+        data-field="name"
+        bindinput="onFormInput"
+        placeholder="请输入门店名称"
+      />
+    </view>
+
+    <view class="form-field">
+      <text class="form-label">门店地址</text>
+      <input
+        class="form-input"
+        value="{{form.address}}"
+        data-field="address"
+        bindinput="onFormInput"
+        placeholder="请输入门店地址"
+      />
+    </view>
+
+    <view class="form-field">
+      <text class="form-label">联系电话</text>
+      <input
+        class="form-input"
+        type="number"
+        value="{{form.phone}}"
+        data-field="phone"
+        bindinput="onFormInput"
+        placeholder="请输入联系电话"
+      />
+    </view>
+
+    <view class="form-field">
+      <text class="form-label">营业时间</text>
+      <input
+        class="form-input"
+        value="{{form.businessHours}}"
+        data-field="businessHours"
+        bindinput="onFormInput"
+        placeholder="如：10:00-22:00"
+      />
+    </view>
+
+    <view class="form-field">
+      <text class="form-label">营业状态</text>
+      <view class="form-switch-row">
+        <text class="form-switch-text">{{form.status === 'open' ? '营业中' : '已休息'}}</text>
+        <switch
+          checked="{{form.status === 'open'}}"
+          color="#27AE60"
+          bindchange="onStatusSwitch"
+        />
+      </view>
+    </view>
+
+    <view class="form-actions">
+      <view class="btn-form-cancel" bindtap="onFormCancel">取消</view>
+      <view class="btn-form-submit" bindtap="onFormSubmit">保存</view>
+    </view>
+  </view>
+</view>

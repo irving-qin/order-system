@@ -1,0 +1,339 @@
+/* 遮罩层 */
+.cart-bar__mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 98;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cart-bar__mask--show {
+  opacity: 1;
+}
+
+/* 购物车详情弹窗 */
+.cart-bar__popup {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 100rpx;
+  background-color: #ffffff;
+  border-radius: 24rpx 24rpx 0 0;
+  z-index: 99;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  max-height: 60vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-bar__popup--show {
+  transform: translateY(0);
+}
+
+/* 弹窗头部 */
+.cart-bar__popup-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24rpx 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.cart-bar__popup-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.cart-bar__clear-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.cart-bar__clear-icon {
+  font-size: 28rpx;
+  margin-right: 6rpx;
+}
+
+.cart-bar__clear-text {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+/* 商品列表 */
+.cart-bar__popup-list {
+  max-height: 50vh;
+  padding: 0 24rpx;
+  box-sizing: border-box;
+}
+
+.cart-bar__popup-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid #f5f5f5;
+  overflow: hidden;
+}
+
+.cart-bar__popup-item-thumb {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 12rpx;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.cart-bar__popup-item-info {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.cart-bar__popup-item-name {
+  font-size: 28rpx;
+  color: #333333;
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.cart-bar__popup-item-price-wrap {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  margin-top: 8rpx;
+}
+
+.cart-bar__popup-item-currency {
+  font-size: 22rpx;
+  color: #ff4d4f;
+  font-weight: bold;
+}
+
+.cart-bar__popup-item-price {
+  font-size: 30rpx;
+  color: #ff4d4f;
+  font-weight: bold;
+}
+
+.cart-bar__popup-item-energy {
+  font-size: 22rpx;
+  color: #999999;
+  margin-left: 12rpx;
+  font-weight: normal;
+}
+
+/* 弹窗中的数量控制 */
+.cart-bar__popup-controls {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+  padding-right: 4rpx;
+}
+
+.cart-bar__popup-btn {
+  width: 48rpx;
+  height: 48rpx;
+  min-width: 48rpx;
+  min-height: 48rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.cart-bar__popup-btn--add {
+  background-color: #ff4d4f;
+}
+
+.cart-bar__popup-btn--minus {
+  background-color: #ffffff;
+  border: 2rpx solid #cccccc;
+}
+
+.cart-bar__popup-btn--add .cart-bar__popup-btn-text {
+  color: #ffffff;
+  font-size: 28rpx;
+  line-height: 1;
+  font-weight: bold;
+}
+
+.cart-bar__popup-btn--minus .cart-bar__popup-btn-text {
+  color: #999999;
+  font-size: 28rpx;
+  line-height: 1;
+  font-weight: bold;
+}
+
+.cart-bar__popup-qty {
+  min-width: 44rpx;
+  text-align: center;
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: bold;
+}
+
+/* 弹窗底部合计 */
+.cart-bar__popup-footer {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 30rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.cart-bar__popup-footer-label {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: bold;
+}
+
+.cart-bar__popup-footer-price {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+}
+
+.cart-bar__popup-footer-currency {
+  font-size: 24rpx;
+  color: #ff4d4f;
+  font-weight: bold;
+}
+
+.cart-bar__popup-footer-amount {
+  font-size: 36rpx;
+  color: #ff4d4f;
+  font-weight: bold;
+}
+
+/* 底部购物车栏 */
+.cart-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100rpx;
+  background-color: #2d2d2d;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  z-index: 100;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 底部占位 */
+.cart-bar__placeholder {
+  height: 100rpx;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 左侧购物车图标 */
+.cart-bar__left {
+  padding: 0 24rpx;
+}
+
+.cart-bar__icon-wrap {
+  position: relative;
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background-color: #3d3d3d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: -20rpx;
+  border: 4rpx solid #2d2d2d;
+}
+
+.cart-bar__icon-wrap--active {
+  background-color: #ff4d4f;
+}
+
+.cart-bar__icon {
+  font-size: 36rpx;
+}
+
+/* 数量徽标 */
+.cart-bar__badge {
+  position: absolute;
+  top: -10rpx;
+  right: -10rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  border-radius: 16rpx;
+  background-color: #ff4d4f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8rpx;
+  border: 2rpx solid #ffffff;
+}
+
+.cart-bar__badge-text {
+  font-size: 20rpx;
+  color: #ffffff;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* 中间价格区域 */
+.cart-bar__middle {
+  flex: 1;
+  padding-left: 16rpx;
+}
+
+.cart-bar__price-wrap {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+}
+
+.cart-bar__currency {
+  font-size: 24rpx;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.cart-bar__total-price {
+  font-size: 38rpx;
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.cart-bar__empty-text {
+  font-size: 26rpx;
+  color: #999999;
+}
+
+/* 右侧结算按钮 */
+.cart-bar__checkout {
+  width: 220rpx;
+  height: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #535353;
+}
+
+.cart-bar__checkout--active {
+  background-color: #07C160;
+}
+
+.cart-bar__checkout-text {
+  font-size: 30rpx;
+  color: #ffffff;
+  font-weight: bold;
+}
