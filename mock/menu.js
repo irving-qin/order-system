@@ -2,7 +2,7 @@
  * Mock data - menu categories, dishes, and reviews
  */
 
-const categories = [
+var categories = [
   { id: 'cat_01', name: '招牌推荐', sort: 1 },
   { id: 'cat_02', name: '主食', sort: 2 },
   { id: 'cat_03', name: '小炒', sort: 3 },
@@ -11,7 +11,7 @@ const categories = [
   { id: 'cat_06', name: '甜点', sort: 6 }
 ];
 
-const dishes = [
+var dishes = [
   // ---------- 招牌推荐 ----------
   {
     id: 'dish_001',
@@ -423,7 +423,7 @@ const dishes = [
   }
 ];
 
-const reviews = [
+var reviews = [
   {
     id: 'rev_001',
     dishId: 'dish_001',
@@ -515,7 +515,7 @@ const reviews = [
 ];
 
 module.exports = {
-  categories,
-  dishes,
-  reviews
+  categories: categories,
+  dishes: dishes,
+  reviews: reviews
 };

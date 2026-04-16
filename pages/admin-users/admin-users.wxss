@@ -12,6 +12,11 @@
   margin-bottom: 0;
 }
 
+.user-card.disabled {
+  opacity: 0.6;
+  background-color: #fafafa;
+}
+
 .user-main {
   display: flex;
   flex-direction: row;
@@ -35,6 +40,8 @@
 .user-name-row {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 8rpx;
   margin-bottom: 8rpx;
 }
 
@@ -66,6 +73,19 @@
   background-color: #DAA520;
 }
 
+/* 状态标签 */
+.status-badge {
+  display: inline-block;
+  padding: 2rpx 16rpx;
+  border-radius: 12rpx;
+  font-size: 22rpx;
+}
+
+.status-disabled {
+  background-color: #E64340;
+  color: #fff;
+}
+
 .user-phone {
   font-size: 26rpx;
   color: #666;
@@ -81,26 +101,56 @@
 .user-birthday {
   font-size: 22rpx;
   color: #DAA520;
+  margin-bottom: 4rpx;
+}
+
+.user-staff-no {
+  font-size: 22rpx;
+  color: #4A90D9;
 }
 
 /* 操作按钮 */
 .user-actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: flex-end;
   padding-top: 16rpx;
   border-top: 1rpx solid #f0f0f0;
+  gap: 12rpx;
 }
 
 .btn-user-action {
   padding: 10rpx 24rpx;
   border-radius: 24rpx;
   font-size: 26rpx;
-  margin-left: 16rpx;
 }
 
-.btn-change-role {
-  background: #E64340;
+.btn-disable {
+  background: #fff;
+  color: #E64340;
+  border: 1rpx solid #E64340;
+}
+
+.btn-enable {
+  background: #07C160;
   color: #fff;
+}
+
+.btn-set-staff {
+  background: #4A90D9;
+  color: #fff;
+}
+
+.btn-remove-staff {
+  background: #fff;
+  color: #4A90D9;
+  border: 1rpx solid #4A90D9;
+}
+
+.btn-delete {
+  background: #fff;
+  color: #E64340;
+  border: 1rpx solid #E64340;
 }
 
 .btn-reset-birthday {
@@ -109,8 +159,8 @@
   border: 1rpx solid #FF8C00;
 }
 
-/* 角色选择弹窗 */
-.role-picker-panel {
+/* 设为员工弹窗 */
+.staff-form-panel {
   position: fixed;
   top: 50%;
   left: 50%;
@@ -122,11 +172,12 @@
   z-index: 101;
 }
 
-.role-picker-header {
-  margin-bottom: 24rpx;
+.staff-form-header {
+  margin-bottom: 32rpx;
+  text-align: center;
 }
 
-.role-picker-title {
+.staff-form-title {
   font-size: 34rpx;
   font-weight: bold;
   color: #333;
@@ -134,67 +185,66 @@
   margin-bottom: 8rpx;
 }
 
-.role-picker-user {
+.staff-form-user {
   font-size: 26rpx;
   color: #999;
 }
 
-.role-picker-list {
-  margin-bottom: 16rpx;
+.staff-form-hint {
+  font-size: 24rpx;
+  color: #4A90D9;
+  margin-top: 8rpx;
 }
 
-.role-picker-item {
+.staff-form-body {
+  margin-bottom: 32rpx;
+}
+
+.form-item {
+  margin-bottom: 24rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 12rpx;
+}
+
+.form-input {
+  width: 100%;
+  height: 80rpx;
+  padding: 0 24rpx;
+  border: 1rpx solid #ddd;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  box-sizing: border-box;
+}
+
+.staff-form-footer {
   display: flex;
-  align-items: center;
-  padding: 24rpx 0;
-  border-bottom: 1rpx solid #f0f0f0;
+  gap: 24rpx;
 }
 
-.role-picker-item:last-child {
-  border-bottom: none;
-}
-
-.role-radio {
-  width: 40rpx;
-  height: 40rpx;
-  border: 2rpx solid #ddd;
-  border-radius: 50%;
+.btn-cancel,
+.btn-confirm {
+  flex: 1;
+  height: 80rpx;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-right: 16rpx;
+  border-radius: 40rpx;
+  font-size: 30rpx;
 }
 
-.role-radio-active {
-  border-color: #E64340;
+.btn-cancel {
+  background: #f5f5f5;
+  color: #666;
 }
 
-.role-radio-dot {
-  width: 24rpx;
-  height: 24rpx;
+.btn-confirm {
   background: #E64340;
-  border-radius: 50%;
-}
-
-.role-picker-label {
-  flex: 1;
-  font-size: 28rpx;
-  color: #333;
-}
-
-.role-badge-preview {
-  display: inline-block;
-  padding: 4rpx 16rpx;
-  border-radius: 12rpx;
-  font-size: 22rpx;
   color: #fff;
-}
-
-.role-picker-cancel {
-  text-align: center;
-  padding: 16rpx;
-  color: #999;
-  font-size: 28rpx;
 }
 
 /* 空状态 */

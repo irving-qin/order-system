@@ -233,6 +233,26 @@
   margin-left: 12rpx;
 }
 
+/* 辣度滑块 */
+.pref-slider-row {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.pref-slider {
+  flex: 1;
+  margin: 0 16rpx;
+}
+
+.pref-slider-value {
+  font-size: 26rpx;
+  color: #E64340;
+  min-width: 80rpx;
+  text-align: right;
+}
+
 /* 过敏原标签 */
 .allergen-tags {
   display: flex;

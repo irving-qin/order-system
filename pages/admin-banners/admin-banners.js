@@ -220,14 +220,18 @@ Page({
    */
   onChooseImage: function () {
     var that = this
-    wx.chooseImage({
+    wx.chooseMedia({
       count: 1,
+      mediaType: ['image'],
       sizeType: ['compressed'],
       sourceType: ['album', 'camera'],
       success: function (res) {
-        that.setData({
-          'form.imageUrl': res.tempFilePaths[0]
-        })
+        var tempFiles = res.tempFiles
+        if (tempFiles && tempFiles.length > 0) {
+          that.setData({
+            'form.imageUrl': tempFiles[0].tempFilePath
+          })
+        }
       }
     })
   },

@@ -153,6 +153,89 @@ function padZero(num, length) {
   return str
 }
 
+/**
+ * Validate phone number format (Chinese mobile or landline)
+ * Mobile: 1[3-9]xxxxxxxxx (11 digits)
+ * Landline: 0xxx-xxxxxxxx or 0xxx-xxxxxxxx-xxxx (with optional extension)
+ * @param {string} phone - The phone number to validate
+ * @returns {boolean} True if valid
+ */
+function validatePhone(phone) {
+  if (!phone) return false
+
+  // Remove spaces and dashes for checking
+  var cleanPhone = phone.replace(/[\s\-]/g, '')
+
+  // Mobile: 1[3-9] followed by 9 digits (total 11)
+  if (/^1[3-9]\d{9}$/.test(cleanPhone)) {
+    return true
+  }
+
+  // Landline: area code (3-4 digits starting with 0) + number (7-8 digits)
+  // With optional extension (1-4 digits)
+  // Formats: 010-12345678, 0755-1234567, 01012345678, etc.
+  if (/^0\d{2,3}\d{7,8}$/.test(cleanPhone)) {
+    return true
+  }
+
+  // Landline with extension: area code + number + extension
+  // Total 10-15 digits after removing dashes
+  if (/^0\d{2,3}\d{7,8}\d{1,4}$/.test(cleanPhone)) {
+    return true
+  }
+
+  return false
+}
+
+/**
+ * Validate mobile phone number only (Chinese mobile)
+ * @param {string} phone - The phone number to validate
+ * @returns {boolean} True if valid mobile
+ */
+function validateMobile(phone) {
+  if (!phone) return false
+  return /^1[3-9]\d{9}$/.test(phone)
+}
+
+/**
+ * Validate business hours format (e.g., "10:00-22:00")
+ * @param {string} str - The business hours string
+ * @returns {boolean} True if valid
+ */
+function validateBusinessHours(str) {
+  if (!str) return false
+  // Accept formats like "10:00-22:00" or "09:30-21:30"
+  var pattern = /^([01]?\d|2[0-3]):([0-5]\d)-([01]?\d|2[0-3]):([0-5]\d)$/
+  if (!pattern.test(str)) return false
+
+  // Parse and check start < end
+  var parts = str.split('-')
+  var start = parts[0].split(':')
+  var end = parts[1].split(':')
+  var startMin = parseInt(start[0], 10) * 60 + parseInt(start[1], 10)
+  var endMin = parseInt(end[0], 10) * 60 + parseInt(end[1], 10)
+
+  return startMin < endMin
+}
+
+/**
+ * Validate password strength
+ * @param {string} pwd - The password to validate
+ * @returns {Object} { valid: boolean, message: string }
+ */
+function validatePassword(pwd) {
+  if (!pwd) {
+    return { valid: false, message: '密码不能为空' }
+  }
+  if (pwd.length < 4) {
+    return { valid: false, message: '密码至少4位' }
+  }
+  if (pwd.length > 20) {
+    return { valid: false, message: '密码最多20位' }
+  }
+  return { valid: true, message: '' }
+}
+
 module.exports = {
   formatPrice: formatPrice,
   formatTime: formatTime,
@@ -160,5 +243,10 @@ module.exports = {
   formatRelativeTime: formatRelativeTime,
   generateOrderNo: generateOrderNo,
   generateId: generateId,
-  debounce: debounce
+  debounce: debounce,
+  padZero: padZero,
+  validatePhone: validatePhone,
+  validateMobile: validateMobile,
+  validateBusinessHours: validateBusinessHours,
+  validatePassword: validatePassword
 }

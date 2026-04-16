@@ -50,7 +50,7 @@
 
 <!-- 编辑表单 -->
 <view class="mask" wx:if="{{showForm}}" bindtap="onFormCancel">
-  <view class="store-form-panel" catchtap="">
+  <view class="store-form-panel" catchtap="onStopPropagation">
     <view class="form-header">
       <text class="form-title">{{editingStore ? '编辑门店' : '新增门店'}}</text>
     </view>
@@ -91,13 +91,34 @@
 
     <view class="form-field">
       <text class="form-label">营业时间</text>
-      <input
-        class="form-input"
-        value="{{form.businessHours}}"
-        data-field="businessHours"
-        bindinput="onFormInput"
-        placeholder="如：10:00-22:00"
-      />
+      <view class="time-picker-row">
+        <picker mode="time" value="{{form.openTime || '09:00'}}" start="00:00" end="23:59" bindchange="onOpenTimeChange">
+          <view class="time-picker-btn">
+            <text>{{form.openTime || '09:00'}}</text>
+            <text class="time-picker-arrow">▼</text>
+          </view>
+        </picker>
+        <text class="time-separator">至</text>
+        <picker mode="time" value="{{form.closeTime || '22:00'}}" start="00:00" end="23:59" bindchange="onCloseTimeChange">
+          <view class="time-picker-btn">
+            <text>{{form.closeTime || '22:00'}}</text>
+            <text class="time-picker-arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <view class="form-field">
+      <text class="form-label">营业日期</text>
+      <view class="days-row">
+        <view
+          wx:for="{{dayNames}}"
+          wx:key="index"
+          class="day-chip {{form.openDays.indexOf(index) > -1 ? 'day-chip--active' : ''}}"
+          data-day="{{index}}"
+          bindtap="onToggleDay"
+        >{{item}}</view>
+      </view>
     </view>
 
     <view class="form-field">

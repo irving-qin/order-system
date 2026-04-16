@@ -13,8 +13,12 @@ Page({
       address: '',
       phone: '',
       businessHours: '',
+      openTime: '09:00',
+      closeTime: '22:00',
+      openDays: [0, 1, 2, 3, 4, 5, 6], // 0=Sunday, 1=Monday, ..., 6=Saturday
       status: 'open'
-    }
+    },
+    dayNames: ['周日', '周一', '周二', '周三', '周四', '周五', '周六']
   },
 
   onLoad: function () {
@@ -70,6 +74,9 @@ Page({
         address: '',
         phone: '',
         businessHours: '',
+        openTime: '09:00',
+        closeTime: '22:00',
+        openDays: [0, 1, 2, 3, 4, 5, 6],
         status: 'open'
       }
     })
@@ -89,6 +96,17 @@ Page({
     }
     if (!store) return
 
+    // Parse business hours
+    var openTime = '09:00'
+    var closeTime = '22:00'
+    if (store.businessHours) {
+      var parts = store.businessHours.split('-')
+      if (parts.length === 2) {
+        openTime = parts[0].trim()
+        closeTime = parts[1].trim()
+      }
+    }
+
     this.setData({
       showForm: true,
       editingStore: store,
@@ -98,6 +116,9 @@ Page({
         address: store.address,
         phone: store.phone,
         businessHours: store.businessHours,
+        openTime: openTime,
+        closeTime: closeTime,
+        openDays: store.openDays || [0, 1, 2, 3, 4, 5, 6],
         status: store.status
       }
     })
@@ -124,6 +145,33 @@ Page({
   },
 
   /**
+   * Time picker handlers
+   */
+  onOpenTimeChange: function (e) {
+    this.setData({ 'form.openTime': e.detail.value })
+  },
+
+  onCloseTimeChange: function (e) {
+    this.setData({ 'form.closeTime': e.detail.value })
+  },
+
+  /**
+   * Toggle day for open days
+   */
+  onToggleDay: function (e) {
+    var day = e.currentTarget.dataset.day
+    var openDays = this.data.form.openDays.slice()
+    var index = openDays.indexOf(day)
+    if (index > -1) {
+      openDays.splice(index, 1)
+    } else {
+      openDays.push(day)
+    }
+    openDays.sort(function(a, b) { return a - b })
+    this.setData({ 'form.openDays': openDays })
+  },
+
+  /**
    * Submit store form
    */
   onFormSubmit: function () {
@@ -138,12 +186,24 @@ Page({
       return
     }
 
+    // Validate phone if provided
+    if (form.phone && !util.validatePhone(form.phone)) {
+      wx.showToast({ title: '请输入正确的电话号码', icon: 'none' })
+      return
+    }
+
+    // Combine open and close time into businessHours
+    var businessHours = form.openTime + '-' + form.closeTime
+
     var store = {
       id: form.id || util.generateId(),
       name: form.name.trim(),
       address: form.address.trim(),
       phone: form.phone.trim(),
-      businessHours: form.businessHours.trim(),
+      businessHours: businessHours,
+      openTime: form.openTime,
+      closeTime: form.closeTime,
+      openDays: form.openDays,
       status: form.status
     }
 
@@ -179,6 +239,13 @@ Page({
       showForm: false,
       editingStore: null
     })
+  },
+
+  /**
+   * Stop event propagation (for form panel)
+   */
+  onStopPropagation: function () {
+    // Empty function to stop event propagation
   },
 
   /**

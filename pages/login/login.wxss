@@ -20,7 +20,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 60rpx;
+  margin-bottom: 40rpx;
 }
 
 .login-title {
@@ -33,6 +33,64 @@
   font-size: 26rpx;
   color: #999;
   margin-top: 12rpx;
+}
+
+/* 登录方式切换 */
+.login-tabs {
+  display: flex;
+  margin-bottom: 40rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.login-tab {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  font-size: 28rpx;
+  color: #999;
+  position: relative;
+}
+
+.login-tab.active {
+  color: #E64340;
+  font-weight: bold;
+}
+
+.login-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 4rpx;
+  background-color: #E64340;
+  border-radius: 2rpx;
+}
+
+/* 手机登录方式切换 */
+.phone-login-tabs {
+  display: flex;
+  margin-bottom: 24rpx;
+  background-color: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 4rpx;
+}
+
+.phone-tab {
+  flex: 1;
+  text-align: center;
+  padding: 16rpx 0;
+  font-size: 26rpx;
+  color: #666;
+  border-radius: 10rpx;
+}
+
+.phone-tab.active {
+  background-color: #fff;
+  color: #E64340;
+  font-weight: bold;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
 }
 
 .form-group {
@@ -57,6 +115,35 @@
   box-sizing: border-box;
 }
 
+/* 验证码行 */
+.code-row {
+  display: flex;
+  align-items: center;
+}
+
+.code-input {
+  flex: 1;
+}
+
+.send-code-btn {
+  flex-shrink: 0;
+  margin-left: 20rpx;
+  padding: 0 28rpx;
+  height: 96rpx;
+  line-height: 96rpx;
+  font-size: 26rpx;
+  color: #E64340;
+  background-color: #fff;
+  border: 1rpx solid #E64340;
+  border-radius: 16rpx;
+}
+
+.send-code-btn.disabled {
+  color: #999;
+  border-color: #ddd;
+  background-color: #f5f5f5;
+}
+
 .login-btn {
   width: 100%;
   height: 96rpx;
@@ -73,4 +160,15 @@
 
 .login-btn::after {
   border: none;
+}
+
+/* 提示 */
+.login-hint {
+  margin-top: 32rpx;
+  text-align: center;
+}
+
+.login-hint text {
+  font-size: 24rpx;
+  color: #999;
 }

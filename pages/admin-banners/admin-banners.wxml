@@ -3,7 +3,7 @@
   <picker mode="selector" range="{{storeNames}}" value="{{storePickerIndex}}" bindchange="onStoreFilter">
     <view class="filter-picker">
       <text class="filter-picker-text">{{storeNames[storePickerIndex]}}</text>
-      <text class="filter-arrow">&#x25BC;</text>
+      <text class="filter-arrow">▼</text>
     </view>
   </picker>
 </view>
@@ -78,7 +78,7 @@
       <picker mode="selector" range="{{stores}}" range-key="name" value="{{formStorePickerIndex}}" bindchange="onFormStorePick">
         <view class="form-picker">
           <text>{{stores[formStorePickerIndex].name || '请选择门店'}}</text>
-          <text class="form-arrow">&#x25BC;</text>
+          <text class="form-arrow">▼</text>
         </view>
       </picker>
     </view>

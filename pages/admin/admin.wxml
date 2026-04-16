@@ -2,7 +2,7 @@
 <view class="mask" wx:if="{{showBirthdayAlert}}" bindtap="onBirthdayDismiss">
   <view class="birthday-alert" catchtap="">
     <view class="birthday-header">
-      <text class="birthday-icon">&#x1F382;</text>
+      <text class="birthday-icon">🎂</text>
       <text class="birthday-title">今日生日客户</text>
     </view>
     <view class="birthday-list">
@@ -60,15 +60,15 @@
     bindtap="navigateTo"
   >
     <view class="menu-icon icon-{{item.icon}}">
-      <text wx:if="{{item.icon === 'orders'}}">&#x1F4CB;</text>
-      <text wx:elif="{{item.icon === 'reviews'}}">&#x2B50;</text>
-      <text wx:elif="{{item.icon === 'messages'}}">&#x1F4E8;</text>
-      <text wx:elif="{{item.icon === 'menu'}}">&#x1F37D;</text>
-      <text wx:elif="{{item.icon === 'banners'}}">&#x1F5BC;</text>
-      <text wx:elif="{{item.icon === 'users'}}">&#x1F465;</text>
-      <text wx:elif="{{item.icon === 'permissions'}}">&#x1F511;</text>
-      <text wx:elif="{{item.icon === 'stores'}}">&#x1F3E0;</text>
-      <text wx:elif="{{item.icon === 'agreement'}}">&#x1F4C4;</text>
+      <text wx:if="{{item.icon === 'orders'}}">📋</text>
+      <text wx:elif="{{item.icon === 'reviews'}}">⭐</text>
+      <text wx:elif="{{item.icon === 'messages'}}">📨</text>
+      <text wx:elif="{{item.icon === 'menu'}}">🍽️</text>
+      <text wx:elif="{{item.icon === 'banners'}}">🖼️</text>
+      <text wx:elif="{{item.icon === 'users'}}">👥</text>
+      <text wx:elif="{{item.icon === 'permissions'}}">🔑</text>
+      <text wx:elif="{{item.icon === 'stores'}}">🏪</text>
+      <text wx:elif="{{item.icon === 'agreement'}}">📄</text>
     </view>
     <text class="menu-label">{{item.label}}</text>
   </view>

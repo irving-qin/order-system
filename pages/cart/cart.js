@@ -278,24 +278,48 @@ Page({
     try {
       var mockMenu = require('../../mock/menu')
       var dishes = (mockMenu && mockMenu.dishes) || []
+      var storedDishes = wx.getStorageSync('dishes') || []
+
+      // Build dish map
+      var dishMap = {}
+      for (var m = 0; m < dishes.length; m++) {
+        dishMap[dishes[m].id] = dishes[m]
+      }
+      for (var s = 0; s < storedDishes.length; s++) {
+        dishMap[storedDishes[s].id] = storedDishes[s]
+      }
 
       for (var i = 0; i < items.length; i++) {
-        var found = false
-        for (var j = 0; j < dishes.length; j++) {
-          if (dishes[j].id === items[i].dishId) {
-            var storeMenu = dishes[j].storeMenus && dishes[j].storeMenus[storeId]
-            if (storeMenu && storeMenu.available) {
-              found = true
-            }
-            break
-          }
+        var dish = dishMap[items[i].dishId]
+        if (!dish) {
+          unavailable.push({ name: items[i].name, reason: '菜品不存在' })
+          continue
         }
-        if (!found) {
-          unavailable.push(items[i])
+
+        var storeMenu = dish.storeMenus && dish.storeMenus[storeId]
+        if (!storeMenu) {
+          unavailable.push({ name: items[i].name, reason: '本门店不供应' })
+          continue
+        }
+        if (!storeMenu.available) {
+          unavailable.push({ name: items[i].name, reason: '已下架' })
+          continue
+        }
+
+        // Check stock (daily supply limit)
+        if (storeMenu.stock != null && storeMenu.stock !== '' && parseInt(storeMenu.stock) > 0) {
+          if (items[i].quantity > parseInt(storeMenu.stock)) {
+            unavailable.push({
+              name: items[i].name,
+              reason: '库存不足（剩余' + storeMenu.stock + '份，需要' + items[i].quantity + '份）',
+              dishId: items[i].dishId,
+              availableStock: parseInt(storeMenu.stock)
+            })
+          }
         }
       }
     } catch (e) {
-      // If mock data fails, skip check
+      console.error('checkAvailability error:', e)
     }
 
     this.setData({ unavailableItems: unavailable })
@@ -305,7 +329,9 @@ Page({
   onRemoveUnavailable: function () {
     var unavailable = this.data.unavailableItems
     for (var i = 0; i < unavailable.length; i++) {
-      cart.removeItem(unavailable[i].dishId)
+      if (unavailable[i].dishId) {
+        cart.removeItem(unavailable[i].dishId)
+      }
     }
     this.setData({ unavailableItems: [] })
     this.recalculate()
@@ -339,11 +365,7 @@ Page({
       return
     }
 
-    // Table no check for dine-in
-    if (this.data.dineType === 'dine_in' && !this.data.tableNo) {
-      wx.showToast({ title: '请输入桌号', icon: 'none' })
-      return
-    }
+    // Table no is optional for dine-in (not required)
 
     // Address check for takeout
     if (this.data.dineType === 'takeout' && !this.data.address) {
@@ -354,21 +376,16 @@ Page({
     // Stock check
     var unavailable = this.checkAvailability()
     if (unavailable.length > 0) {
-      var names = []
+      var messages = []
       for (var i = 0; i < unavailable.length; i++) {
-        names.push(unavailable[i].name)
+        messages.push(unavailable[i].name + '：' + unavailable[i].reason)
       }
       wx.showModal({
-        title: '部分菜品已售罄',
-        content: '以下菜品暂时无法供应：\n' + names.join('、') + '\n\n请移除后再下单。',
-        confirmText: '一键移除',
-        cancelText: '我再看看',
-        confirmColor: '#E64340',
-        success: function (res) {
-          if (res.confirm) {
-            that.onRemoveUnavailable()
-          }
-        }
+        title: '以下菜品无法购买',
+        content: messages.join('\n') + '\n\n请调整购物车后再下单。',
+        confirmText: '我知道了',
+        showCancel: false,
+        confirmColor: '#E64340'
       })
       return
     }

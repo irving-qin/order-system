@@ -71,12 +71,16 @@ Page({
       wx.showToast({ title: '最多上传3张图片', icon: 'none' })
       return
     }
-    wx.chooseImage({
+    wx.chooseMedia({
       count: remaining,
+      mediaType: ['image'],
       sizeType: ['compressed'],
       sourceType: ['album', 'camera'],
       success: function (res) {
-        var images = that.data.images.concat(res.tempFilePaths)
+        var tempFilePaths = res.tempFiles.map(function (file) {
+          return file.tempFilePath
+        })
+        var images = that.data.images.concat(tempFilePaths)
         that.setData({ images: images })
       }
     })

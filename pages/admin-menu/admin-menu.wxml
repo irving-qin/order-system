@@ -33,7 +33,7 @@
           data-id="{{item.id}}"
           data-storeid="{{store.id}}"
           bindtap="onToggleAvailable"
-        >{{store.name.length > 6 ? store.name.substring(0, 6) + '...' : store.name}}: {{item.storeMenus[store.id] && item.storeMenus[store.id].available ? '上架' : '下架'}}</view>
+        >{{store.name ? (store.name.length > 6 ? store.name.substring(0, 6) + '...' : store.name) : '门店'}}: {{item.storeMenus[store.id] && item.storeMenus[store.id].available ? '上架' : '下架'}}</view>
       </view>
     </view>
   </view>
@@ -64,7 +64,7 @@
       <picker mode="selector" range="{{categories}}" range-key="name" value="{{categoryPickerIndex}}" bindchange="onCategoryPick">
         <view class="form-picker">
           <text>{{categories[categoryPickerIndex].name || '请选择分类'}}</text>
-          <text class="form-arrow">&#x25BC;</text>
+          <text class="form-arrow">▼</text>
         </view>
       </picker>
     </view>
@@ -144,7 +144,7 @@
           bindtap="onAllergenChange"
         >
           <view class="allergen-checkbox {{allergenChecked[index] ? 'checked' : ''}}">
-            <text wx:if="{{allergenChecked[index]}}">&#x2713;</text>
+            <text wx:if="{{allergenChecked[index]}}">✓</text>
           </view>
           <text class="allergen-text">{{item}}</text>
         </view>
@@ -158,7 +158,7 @@
         <view class="image-item" wx:for="{{form.images}}" wx:key="*this">
           <image class="image-preview" src="{{item}}" mode="aspectFill" />
           <view class="image-delete" data-index="{{index}}" bindtap="onDeleteImage">
-            <text>&#x00D7;</text>
+            <text>×</text>
           </view>
         </view>
         <view class="image-add" wx:if="{{form.images.length < 5}}" bindtap="onChooseImage">

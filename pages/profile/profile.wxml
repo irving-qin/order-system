@@ -73,7 +73,7 @@
         </view>
       </view>
     </picker>
-    <!-- 生日（已设置） -->
+    <!-- 生日（已设置）- 显示但不可修改 -->
     <view class="cell-item" wx:if="{{birthdaySet}}">
       <view class="cell-item__left">
         <text class="cell-item__icon">🎂</text>
@@ -81,6 +81,7 @@
       </view>
       <view class="cell-item__right">
         <text class="cell-item__value">{{birthday}}</text>
+        <text class="cell-item__hint" wx:if="{{birthdaySet}}">已绑定</text>
       </view>
     </view>
 
@@ -145,19 +146,28 @@
       <!-- 辣度 -->
       <view class="pref-row">
         <text class="pref-label">辣度</text>
-        <picker range="{{spicyOptions}}" bindchange="onSpicyChange">
-          <view class="pref-picker">
-            <text>{{preferences.spicy}}</text>
-            <text class="pref-picker__arrow">▼</text>
-          </view>
-        </picker>
+        <view class="pref-slider-row">
+          <slider
+            class="pref-slider"
+            min="0"
+            max="3"
+            step="1"
+            value="{{preferences.spicyLevel || 0}}"
+            block-size="24"
+            activeColor="#E64340"
+            backgroundColor="#eee"
+            bindchange="onSpicySliderChange"
+            show-value="{{false}}"
+          />
+          <text class="pref-slider-value">{{spicyOptions[preferences.spicyLevel || 0]}}</text>
+        </view>
       </view>
       <!-- 甜度 -->
       <view class="pref-row">
         <text class="pref-label">甜度</text>
         <picker range="{{sweetOptions}}" bindchange="onSweetChange">
           <view class="pref-picker">
-            <text>{{preferences.sweet}}</text>
+            <text>{{preferences.sweet || '请选择'}}</text>
             <text class="pref-picker__arrow">▼</text>
           </view>
         </picker>
@@ -167,7 +177,7 @@
         <text class="pref-label">油量</text>
         <picker range="{{oilyOptions}}" bindchange="onOilyChange">
           <view class="pref-picker">
-            <text>{{preferences.oily}}</text>
+            <text>{{preferences.oily || '请选择'}}</text>
             <text class="pref-picker__arrow">▼</text>
           </view>
         </picker>
@@ -177,7 +187,7 @@
         <text class="pref-label">默认用餐</text>
         <picker range="{{dineTypeOptions}}" bindchange="onDefaultDineChange">
           <view class="pref-picker">
-            <text>{{preferences.defaultDineType === 'dine_in' ? '堂食' : '外卖'}}</text>
+            <text>{{preferences.defaultDineType === 'dine_in' ? '堂食' : (preferences.defaultDineType === 'takeout' ? '外卖' : '请选择')}}</text>
             <text class="pref-picker__arrow">▼</text>
           </view>
         </picker>
@@ -189,7 +199,7 @@
           <view
             wx:for="{{allergenOptions}}"
             wx:key="*this"
-            class="allergen-tag {{preferences.allergens.indexOf(item) > -1 ? 'allergen-tag--active' : ''}}"
+            class="allergen-tag {{(preferences.allergens && preferences.allergens.indexOf(item) > -1) ? 'allergen-tag--active' : ''}}"
             data-allergen="{{item}}"
             bindtap="onAllergenToggle"
           >

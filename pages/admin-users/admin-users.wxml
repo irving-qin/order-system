@@ -1,7 +1,7 @@
 <!-- 用户列表 -->
 <scroll-view class="user-scroll" scroll-y enhanced show-scrollbar="{{false}}">
   <view wx:if="{{users.length > 0}}" class="user-list">
-    <view class="user-card card" wx:for="{{users}}" wx:key="id">
+    <view class="user-card card {{item.disabledClass}}" wx:for="{{users}}" wx:key="id">
       <!-- 用户信息 -->
       <view class="user-main">
         <image
@@ -13,20 +13,49 @@
           <view class="user-name-row">
             <text class="user-nickname">{{item.nickname || '未命名用户'}}</text>
             <text class="role-badge role-{{item.roleClass}}">{{item.roleText}}</text>
+            <text wx:if="{{item.disabled}}" class="status-badge status-disabled">已禁用</text>
           </view>
           <text class="user-phone">{{item.phone || '无手机号'}}</text>
           <text class="user-reg-time">注册时间：{{item.displayRegTime}}</text>
           <text class="user-birthday" wx:if="{{item.hasBirthday}}">生日：{{item.displayBirthday}}</text>
+          <text class="user-staff-no" wx:if="{{item.staffNo}}">工号：{{item.staffNo}}</text>
         </view>
       </view>
 
       <!-- 操作按钮 -->
       <view class="user-actions">
+        <!-- 禁用/启用 -->
         <view
-          class="btn-user-action btn-change-role"
+          class="btn-user-action {{item.disabled ? 'btn-enable' : 'btn-disable'}}"
           data-id="{{item.id}}"
-          bindtap="onChangeRole"
-        >修改角色</view>
+          data-name="{{item.nickname}}"
+          bindtap="onToggleDisabled"
+        >{{item.disabled ? '启用' : '禁用'}}</view>
+
+        <!-- 设为员工/移除员工 -->
+        <view
+          wx:if="{{item.role !== 'owner' && item.role !== 'staff'}}"
+          class="btn-user-action btn-set-staff"
+          data-id="{{item.id}}"
+          bindtap="onShowStaffForm"
+        >设为员工</view>
+        <view
+          wx:if="{{item.role === 'staff'}}"
+          class="btn-user-action btn-remove-staff"
+          data-id="{{item.id}}"
+          data-name="{{item.nickname}}"
+          bindtap="onRemoveStaffRole"
+        >移除员工</view>
+
+        <!-- 删除 -->
+        <view
+          class="btn-user-action btn-delete"
+          data-id="{{item.id}}"
+          data-name="{{item.nickname}}"
+          bindtap="onDeleteUser"
+        >删除</view>
+
+        <!-- 重置生日 -->
         <view
           wx:if="{{item.hasBirthday}}"
           class="btn-user-action btn-reset-birthday"
@@ -46,30 +75,29 @@
   <view class="list-bottom-safe"></view>
 </scroll-view>
 
-<!-- 角色选择弹窗 -->
-<view class="mask" wx:if="{{showRolePicker}}" bindtap="onRolePickerCancel">
-  <view class="role-picker-panel" catchtap="">
-    <view class="role-picker-header">
-      <text class="role-picker-title">选择角色</text>
-      <text class="role-picker-user">用户：{{editingUser.nickname}}</text>
+<!-- 设为员工弹窗 -->
+<view class="mask" wx:if="{{showStaffForm}}" bindtap="onStaffFormCancel">
+  <view class="staff-form-panel" catchtap="onStopPropagation">
+    <view class="staff-form-header">
+      <text class="staff-form-title">设为员工</text>
+      <text class="staff-form-user">用户：{{editingUser.nickname}}</text>
+      <text class="staff-form-hint" wx:if="{{editingUser.historicalStaffNo}}">历史工号：{{editingUser.historicalStaffNo}}（将复用）</text>
     </view>
-    <view class="role-picker-list">
-      <view
-        class="role-picker-item"
-        wx:for="{{roles}}"
-        wx:key="*this"
-        data-index="{{index}}"
-        bindtap="onRolePick"
-      >
-        <view class="role-radio {{editingUser.role === item ? 'role-radio-active' : ''}}">
-          <view wx:if="{{editingUser.role === item}}" class="role-radio-dot"></view>
-        </view>
-        <text class="role-picker-label">{{roleLabels[index]}}</text>
-        <text class="role-badge-preview role-{{item}}">{{roleLabels[index]}}</text>
+    <view class="staff-form-body">
+      <view class="form-item">
+        <text class="form-label">登录密码</text>
+        <input
+          class="form-input"
+          type="password"
+          placeholder="请输入密码（至少4位，不填则默认123456）"
+          value="{{newPassword}}"
+          bindinput="onPasswordInput"
+        />
       </view>
     </view>
-    <view class="role-picker-cancel" bindtap="onRolePickerCancel">
-      <text>取消</text>
+    <view class="staff-form-footer">
+      <view class="btn-cancel" bindtap="onStaffFormCancel">取消</view>
+      <view class="btn-confirm" bindtap="onStaffFormSubmit">确认</view>
     </view>
   </view>
 </view>

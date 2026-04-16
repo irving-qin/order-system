@@ -2,7 +2,7 @@
  * Mock data - users, points log, feedbacks, banners
  */
 
-const users = [
+var users = [
   {
     id: 'user_001',
     openId: 'wx_openid_mock_001',
@@ -13,6 +13,7 @@ const users = [
     birthday: '1995-06-15',
     staffNo: null,
     password: null,
+    disabled: false,
     permissions: {
       canManageMenu: false,
       canManageOrders: false,
@@ -64,6 +65,7 @@ const users = [
     birthday: '1990-11-23',
     staffNo: null,
     password: null,
+    disabled: false,
     permissions: {
       canManageMenu: false,
       canManageOrders: false,
@@ -104,6 +106,7 @@ const users = [
     birthday: null,
     staffNo: null,
     password: null,
+    disabled: false,
     permissions: {
       canManageMenu: false,
       canManageOrders: false,
@@ -144,6 +147,7 @@ const users = [
     birthday: '1998-03-08',
     staffNo: 'S2024001',
     password: '123456',
+    disabled: false,
     permissions: {
       canManageMenu: false,
       canManageOrders: true,
@@ -182,8 +186,9 @@ const users = [
     avatar: '/images/avatars/default.png',
     role: 'owner',
     birthday: '1985-09-20',
-    staffNo: 'M2024001',
-    password: '123456',
+    staffNo: null,
+    password: null,
+    disabled: false,
     permissions: {
       canManageMenu: true,
       canManageOrders: true,
@@ -217,62 +222,35 @@ const users = [
   {
     id: 'user_006',
     openId: 'wx_openid_mock_006',
-    phone: '1772101842',
-    nickname: 'cp',
+    phone: '13800138006',
+    nickname: '小王（厨师）',
     avatar: '/images/avatars/default.png',
-    role: 'guest',
-    birthday: null,
-    staffNo: null,
-    password: null,
+    role: 'staff',
+    birthday: '1992-07-15',
+    staffNo: 'S2024002',
+    password: '123456',
+    disabled: false,
     permissions: {
-      canManageMenu: false,
+      canManageMenu: true,
       canManageOrders: false,
       canManageReviews: false
     },
     points: 0,
-    balance: 49999999,
+    balance: 0,
     addresses: [],
     favorites: [],
     preferences: {
-      spicy: '不辣',
-      sweet: '正常',
-      oily: '正常',
+      spicy: 'normal',
+      sweet: 'normal',
+      oily: 'normal',
       defaultDineType: 'dine_in',
       allergens: []
     },
-    registerTime: '2026-03-06 00:00:00'
-  },
-  {
-    id: 'user_007',
-    openId: 'wx_openid_mock_007',
-    phone: '',
-    nickname: '员工0001',
-    avatar: '/images/avatars/default.png',
-    role: 'staff',
-    birthday: null,
-    staffNo: '0001',
-    password: '1234',
-    permissions: {
-      canManageMenu: false,
-      canManageOrders: true,
-      canManageReviews: true
-    },
-    points: 0,
-    balance: 20000000,
-    addresses: [],
-    favorites: [],
-    preferences: {
-      spicy: '不辣',
-      sweet: '正常',
-      oily: '正常',
-      defaultDineType: 'dine_in',
-      allergens: []
-    },
-    registerTime: '2026-03-06 00:00:00'
+    registerTime: '2024-03-01 10:00:00'
   }
 ];
 
-const pointsLog = [
+var pointsLog = [
   {
     id: 'pl_001',
     userId: 'user_001',
@@ -347,7 +325,7 @@ const pointsLog = [
   }
 ];
 
-const feedbacks = [
+var feedbacks = [
   {
     id: 'fb_001',
     userId: 'user_001',
@@ -386,7 +364,7 @@ const feedbacks = [
   }
 ];
 
-const banners = [
+var banners = [
   {
     id: 'banner_001',
     storeId: 'store_001',
@@ -418,8 +396,8 @@ const banners = [
 ];
 
 module.exports = {
-  users,
-  pointsLog,
-  feedbacks,
-  banners
+  users: users,
+  pointsLog: pointsLog,
+  feedbacks: feedbacks,
+  banners: banners
 };

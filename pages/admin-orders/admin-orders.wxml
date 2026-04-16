@@ -99,7 +99,7 @@
           bindtap="onRefundItemToggle"
         >
           <view class="refund-check {{refundItems.indexOf(index) > -1 ? 'checked' : ''}}">
-            <text wx:if="{{refundItems.indexOf(index) > -1}}">&#x2713;</text>
+            <text wx:if="{{refundItems.indexOf(index) > -1}}">✓</text>
           </view>
           <text class="refund-item-name">{{item.name}}</text>
           <text class="refund-item-qty">x{{item.quantity}}</text>

@@ -4,7 +4,7 @@
     <picker mode="selector" range="{{dishNames}}" value="{{dishPickerIndex}}" bindchange="onDishFilter">
       <view class="filter-picker">
         <text class="filter-picker-text">{{dishPickerIndex === 0 ? '全部菜品' : dishNames[dishPickerIndex]}}</text>
-        <text class="filter-arrow">&#x25BC;</text>
+        <text class="filter-arrow">▼</text>
       </view>
     </picker>
   </view>
@@ -12,7 +12,7 @@
     <picker mode="selector" range="{{ratingOptions}}" value="{{ratingPickerIndex}}" bindchange="onRatingFilter">
       <view class="filter-picker">
         <text class="filter-picker-text">{{ratingOptions[ratingPickerIndex]}}</text>
-        <text class="filter-arrow">&#x25BC;</text>
+        <text class="filter-arrow">▼</text>
       </view>
     </picker>
   </view>
@@ -39,7 +39,7 @@
           wx:for-index="starIdx"
           wx:key="starIdx"
           class="star star-{{star}}"
-        >&#x2605;</text>
+        >★</text>
       </view>
 
       <!-- 评论内容 -->

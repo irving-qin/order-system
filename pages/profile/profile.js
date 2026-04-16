@@ -2,7 +2,7 @@ var auth = require('../../utils/auth')
 var api = require('../../utils/api')
 var util = require('../../utils/util')
 
-var PHONE_REG = /^1\d{9,10}$/
+var PHONE_REG = /^1[3-9]\d{9}$/
 
 Page({
   data: {
@@ -12,9 +12,10 @@ Page({
     points: 0,
     showPreferences: false,
     preferences: {
-      spicy: '不辣',
-      sweet: '正常',
-      oily: '正常',
+      spicy: '',
+      spicyLevel: 0,
+      sweet: '',
+      oily: '',
       defaultDineType: 'dine_in',
       allergens: []
     },
@@ -66,7 +67,20 @@ Page({
     var app = getApp()
     var userInfo = app.globalData.userInfo || api.getUserInfo()
     if (userInfo) {
-      var preferences = wx.getStorageSync('preferences') || userInfo.preferences || this.data.preferences
+      var storedPrefs = wx.getStorageSync('preferences')
+      var defaultPrefs = {
+        spicy: '',
+        spicyLevel: 0,
+        sweet: '',
+        oily: '',
+        defaultDineType: 'dine_in',
+        allergens: []
+      }
+      var preferences = storedPrefs || userInfo.preferences || defaultPrefs
+      // Ensure allergens array exists
+      if (!preferences.allergens) {
+        preferences.allergens = []
+      }
       var birthday = userInfo.birthday || wx.getStorageSync('birthday') || ''
       var birthdaySet = !!birthday
 
@@ -124,6 +138,21 @@ Page({
 
   onBirthdayChange: function (e) {
     var birthday = e.detail.value
+    var oldBirthday = this.data.birthday
+
+    // If already set, don't allow change (business rule: birthday can only be set once)
+    if (oldBirthday) {
+      wx.showToast({
+        title: '生日已绑定，不可修改',
+        icon: 'none'
+      })
+      return
+    }
+
+    this._saveBirthday(birthday)
+  },
+
+  _saveBirthday: function (birthday) {
     var userInfo = this.data.userInfo
     if (userInfo) {
       userInfo.birthday = birthday
@@ -138,7 +167,7 @@ Page({
       showBirthdayPicker: false
     })
     wx.showToast({
-      title: '生日已绑定',
+      title: '生日已保存',
       icon: 'success'
     })
   },
@@ -149,10 +178,11 @@ Page({
     })
   },
 
-  onSpicyChange: function (e) {
-    var index = e.detail.value
+  onSpicySliderChange: function (e) {
+    var level = e.detail.value
     var preferences = this.data.preferences
-    preferences.spicy = this.data.spicyOptions[index]
+    preferences.spicyLevel = level
+    preferences.spicy = this.data.spicyOptions[level]
     this.setData({ preferences: preferences })
     wx.setStorageSync('preferences', preferences)
     this.savePreferencesToUser(preferences)
@@ -216,13 +246,15 @@ Page({
   onChangeAvatar: function () {
     if (!this.data.isLoggedIn) return
     var that = this
-    wx.chooseImage({
+    wx.chooseMedia({
       count: 1,
+      mediaType: ['image'],
       sizeType: ['compressed'],
       sourceType: ['album', 'camera'],
       success: function (res) {
-        var tempPath = res.tempFilePaths[0]
-        if (!tempPath) return
+        var tempFiles = res.tempFiles
+        if (!tempFiles || tempFiles.length === 0) return
+        var tempPath = tempFiles[0].tempFilePath
 
         var userInfo = that.data.userInfo
         userInfo.avatar = tempPath
@@ -494,6 +526,18 @@ Page({
     var that = this
     var currentUser = api.getUserInfo()
     var existingPhoneUser = this._findUserByPhone(phone)
+
+    // Check if user is disabled
+    if (existingPhoneUser && existingPhoneUser.disabled) {
+      wx.showToast({ title: '该账户已被禁用', icon: 'none' })
+      return
+    }
+
+    // Check if user is deleted
+    if (existingPhoneUser && existingPhoneUser.deleted) {
+      wx.showToast({ title: '该账户已被删除', icon: 'none' })
+      return
+    }
 
     // Case 1: Phone already belongs to an existing account
     if (existingPhoneUser) {

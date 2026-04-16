@@ -2,7 +2,7 @@
  * Mock data - stores
  */
 
-const stores = [
+var stores = [
   {
     id: 'store_001',
     name: '湘味轩（文三路旗舰店）',
@@ -22,5 +22,5 @@ const stores = [
 ];
 
 module.exports = {
-  stores
+  stores: stores
 };

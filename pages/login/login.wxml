@@ -4,33 +4,90 @@
     <!-- 标题 -->
     <view class="login-header">
       <text class="login-title">员工登录</text>
-      <text class="login-subtitle">请使用工号和密码登录</text>
     </view>
 
-    <!-- 工号 -->
-    <view class="form-group">
-      <text class="form-label">工号</text>
-      <input
-        class="form-input"
-        placeholder="请输入工号"
-        value="{{staffNo}}"
-        bindinput="onStaffNoInput"
-      />
+    <!-- 登录方式切换 -->
+    <view class="login-tabs">
+      <view class="login-tab {{loginType === 'staffNo' ? 'active' : ''}}" data-type="staffNo" bindtap="onTabChange">工号登录</view>
+      <view class="login-tab {{loginType === 'phone' ? 'active' : ''}}" data-type="phone" bindtap="onTabChange">手机号登录</view>
     </view>
 
-    <!-- 密码 -->
-    <view class="form-group">
-      <text class="form-label">密码</text>
-      <input
-        class="form-input"
-        placeholder="请输入密码"
-        password="{{true}}"
-        value="{{password}}"
-        bindinput="onPasswordInput"
-      />
+    <!-- 工号登录表单 -->
+    <view wx:if="{{loginType === 'staffNo'}}">
+      <view class="form-group">
+        <text class="form-label">工号</text>
+        <input
+          class="form-input"
+          placeholder="请输入工号"
+          value="{{staffNo}}"
+          bindinput="onStaffNoInput"
+        />
+      </view>
+      <view class="form-group">
+        <text class="form-label">密码</text>
+        <input
+          class="form-input"
+          placeholder="请输入密码"
+          password="{{true}}"
+          value="{{password}}"
+          bindinput="onPasswordInput"
+        />
+      </view>
+    </view>
+
+    <!-- 手机号登录表单 -->
+    <view wx:if="{{loginType === 'phone'}}">
+      <view class="form-group">
+        <text class="form-label">手机号</text>
+        <input
+          class="form-input"
+          type="number"
+          placeholder="请输入手机号"
+          value="{{phone}}"
+          bindinput="onPhoneInput"
+        />
+      </view>
+
+      <!-- 手机登录方式切换 -->
+      <view class="phone-login-tabs">
+        <view class="phone-tab {{phoneLoginMode === 'password' ? 'active' : ''}}" data-mode="password" bindtap="onPhoneModeChange">密码登录</view>
+        <view class="phone-tab {{phoneLoginMode === 'verifyCode' ? 'active' : ''}}" data-mode="verifyCode" bindtap="onPhoneModeChange">验证码登录</view>
+      </view>
+
+      <view wx:if="{{phoneLoginMode === 'password'}}" class="form-group">
+        <text class="form-label">密码</text>
+        <input
+          class="form-input"
+          placeholder="请输入密码"
+          password="{{true}}"
+          value="{{password}}"
+          bindinput="onPasswordInput"
+        />
+      </view>
+
+      <view wx:if="{{phoneLoginMode === 'verifyCode'}}" class="form-group">
+        <text class="form-label">验证码</text>
+        <view class="code-row">
+          <input
+            class="form-input code-input"
+            type="number"
+            placeholder="请输入验证码"
+            value="{{verifyCode}}"
+            bindinput="onVerifyCodeInput"
+          />
+          <view class="send-code-btn {{countdown > 0 ? 'disabled' : ''}}" bindtap="onSendCode">
+            {{countdown > 0 ? countdown + 's' : '获取验证码'}}
+          </view>
+        </view>
+      </view>
     </view>
 
     <!-- 登录按钮 -->
     <button class="login-btn" bindtap="onLogin">登录</button>
+
+    <!-- 提示 -->
+    <view class="login-hint">
+      <text>测试账户：S2024001/123456 或 13800138004/123456</text>
+    </view>
   </view>
 </view>

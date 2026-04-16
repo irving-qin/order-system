@@ -1,13 +1,13 @@
-const app = getApp()
-const cart = require('../../utils/cart')
-const stats = require('../../utils/stats')
-const util = require('../../utils/util')
+var app = getApp()
+var cart = require('../../utils/cart')
+var stats = require('../../utils/stats')
+var util = require('../../utils/util')
 
 // Mock data imports (replace with real API calls in production)
-const mockStore = require('../../mock/store')
-const mockMenu = require('../../mock/menu')
-const mockUser = require('../../mock/user')
-const mockOrders = require('../../mock/orders')
+var mockStore = require('../../mock/store')
+var mockMenu = require('../../mock/menu')
+var mockUser = require('../../mock/user')
+var mockOrders = require('../../mock/orders')
 
 // Debounced scroll handler (avoid excessive DOM queries)
 var _debouncedScroll = null
@@ -66,19 +66,19 @@ Page({
    * Calculate the available height for the main content area
    */
   calculateMainHeight: function () {
-    var that = this
-    wx.getSystemInfo({
-      success: function (res) {
-        // Store selector (80rpx) + Banner (300rpx) + Search bar (80rpx+padding) + cart-bar (100rpx)
-        // Convert rpx to px: 1rpx = screenWidth / 750
-        var ratio = res.windowWidth / 750
-        var usedHeight = (80 + 300 + 96 + 100) * ratio
-        var mainHeight = res.windowHeight - usedHeight
-        that.setData({
-          mainContentHeight: mainHeight
-        })
-      }
-    })
+    try {
+      var res = wx.getSystemInfoSync()
+      // Store selector (80rpx) + Banner (300rpx) + Search bar (80rpx+padding) + cart-bar (100rpx)
+      // Convert rpx to px: 1rpx = screenWidth / 750
+      var ratio = res.windowWidth / 750
+      var usedHeight = (80 + 300 + 96 + 100) * ratio
+      var mainHeight = res.windowHeight - usedHeight
+      this.setData({
+        mainContentHeight: mainHeight
+      })
+    } catch (e) {
+      console.error('getSystemInfoSync failed:', e)
+    }
   },
 
   /**

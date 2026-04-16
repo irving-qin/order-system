@@ -2,7 +2,7 @@
  * Mock data - orders
  */
 
-const orders = [
+var orders = [
   {
     id: 'order_001',
     orderNo: '20260305143000001',
@@ -589,5 +589,5 @@ orders.push({
 });
 
 module.exports = {
-  orders
+  orders: orders
 };

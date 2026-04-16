@@ -75,9 +75,10 @@ function hasPermission(permission) {
  * Authenticate a staff member using staff number and password.
  * Verifies against mock user data stored in the users mock module.
  * On success, updates app.globalData and local storage.
+ * Note: Owner role cannot login via staffNo/password, only via phone verification.
  * @param {string} staffNo - Staff number
  * @param {string} password - Password
- * @returns {Object} { success: true, user: Object } or { success: false, message: string }
+ * @returns {Object} { success: true, user: Object, mustChangePassword: boolean } or { success: false, message: string }
  */
 function staffLogin(staffNo, password) {
   if (!staffNo || !password) {
@@ -94,6 +95,9 @@ function staffLogin(staffNo, password) {
     users = wx.getStorageSync('users') || []
   }
 
+  // Also check stored users
+  var storedUsers = wx.getStorageSync('users') || []
+
   // Find matching staff user
   var matchedUser = null
   for (var i = 0; i < users.length; i++) {
@@ -104,12 +108,39 @@ function staffLogin(staffNo, password) {
     }
   }
 
+  // Also check stored users
+  if (!matchedUser) {
+    for (var j = 0; j < storedUsers.length; j++) {
+      var storedUser = storedUsers[j]
+      if (storedUser.staffNo === staffNo && storedUser.password === password) {
+        matchedUser = storedUser
+        break
+      }
+    }
+  }
+
   if (!matchedUser) {
     return { success: false, message: '工号或密码错误' }
   }
 
-  if (matchedUser.role !== ROLE_STAFF && matchedUser.role !== ROLE_OWNER) {
+  // Owner cannot login via staffNo/password
+  if (matchedUser.role === 'owner') {
+    return { success: false, message: '老板账户请使用手机验证码登录' }
+  }
+
+  if (matchedUser.role !== ROLE_STAFF) {
     return { success: false, message: '该账号无员工权限' }
+  }
+
+  // Check if user is disabled
+  if (matchedUser.disabled) {
+    return { success: false, message: '该账号已被禁用' }
+  }
+
+  // Check if must change password (first login with default password)
+  var mustChangePassword = false
+  if (matchedUser.mustChangePassword === true || (password === '123456' && matchedUser.passwordChanged !== true)) {
+    mustChangePassword = true
   }
 
   // Update app globalData
@@ -117,20 +148,24 @@ function staffLogin(staffNo, password) {
   var userInfo = {
     id: matchedUser.id,
     name: matchedUser.name,
+    nickname: matchedUser.nickname,
     avatar: matchedUser.avatar || '',
     staffNo: matchedUser.staffNo,
+    phone: matchedUser.phone || '',
     role: matchedUser.role,
-    permissions: matchedUser.permissions || {}
+    permissions: mustChangePassword ? {} : (matchedUser.permissions || {}), // No permissions until password changed
+    mustChangePassword: mustChangePassword
   }
 
   app.globalData.userInfo = userInfo
   app.globalData.role = matchedUser.role
-  app.globalData.permissions = matchedUser.permissions || {}
+  app.globalData.permissions = userInfo.permissions
+  app.globalData.mustChangePassword = mustChangePassword
 
   // Persist to storage
   wx.setStorageSync('userInfo', userInfo)
 
-  return { success: true, user: userInfo }
+  return { success: true, user: userInfo, mustChangePassword: mustChangePassword }
 }
 
 /**
